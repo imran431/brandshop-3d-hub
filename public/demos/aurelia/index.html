@@ -576,7 +576,7 @@ function sizeImgs(){const W=innerWidth,H=innerHeight;let iw,ih;if(W/H>IMG_AR){iw
 sizeImgs();addEventListener('resize',()=>{sizeImgs();readScroll();render(cur)});
 readScroll();cur=target;
 let _prevRenderT=-1;
-function loop(){cur+=(target-cur)*(RM?1:0.085);if(Math.abs(target-cur)<0.0005)cur=target;const introBusy=introAt===null||(performance.now()-introAt<1600);if(cur!==_prevRenderT||introBusy){_prevRenderT=cur;render(cur);}requestAnimationFrame(loop)}
+function loop(){cur+=(target-cur)*(RM?1:0.085);if(Math.abs(target-cur)<0.0005)cur=target;const introBusy=introAt===null||(performance.now()-introAt<1600);const vNow=videoAt(cur);const clipPending=vNow&&(!clips[vNow.c].done||!flightOn||inflight>0);if(cur!==_prevRenderT||introBusy||clipPending){_prevRenderT=cur;render(cur);}requestAnimationFrame(loop)}
 render(cur);requestAnimationFrame(loop);
 window.__setT=v=>{cur=target=v;render(v)};window.__redraw=()=>render(cur);window.__cur=()=>cur;
 
