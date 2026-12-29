@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Solène — Five-Star Tasting Experience</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120d0a;--stage:#1a120d;--gold:#e2c07d;--ivory:#fbf7f0;--ink:#1b120b;
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ivory);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#scroller{height:1080vh}
+#stage{position:fixed;inset:0;overflow:hidden;background:var(--stage)}
+.layer{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.layer img{position:absolute;left:50%;top:50%;width:var(--iw,100vw);height:var(--ih,100vh);transform:translate(-50%,-50%);display:block;max-width:none}
+#flight{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(14,9,6,.12) 0%,rgba(14,9,6,.68) 100%)}
+
+#ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+#ui a,#ui button{pointer-events:auto}
+
+/* Editorial Hairline Frame */
+.frame-border{position:fixed;inset:calc(18*var(--u));border:1px solid rgba(226,192,125,.24);pointer-events:none}
+
+/* Centered Crest Header */
+header.crest{position:absolute;top:calc(34*var(--u));left:calc(48*var(--u));right:calc(48*var(--u));display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.crest-left{font-size:calc(10.5*var(--u));letter-spacing:.26em;text-transform:uppercase;color:rgba(251,247,240,.75)}
+.crest-logo{text-align:center}
+.crest-logo b{font-family:var(--serif);font-size:calc(32*var(--u));font-weight:500;letter-spacing:.14em;text-transform:uppercase;display:block;line-height:1}
+.crest-logo small{font-size:calc(9*var(--u));letter-spacing:.38em;color:var(--gold);text-transform:uppercase;display:block;margin-top:calc(4*var(--u))}
+.crest-right{display:flex;justify-content:flex-end;align-items:center;gap:calc(18*var(--u))}
+.crest-link{font-size:calc(10.5*var(--u));letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid rgba(226,192,125,.45);padding-bottom:calc(3*var(--u));transition:color .25s}
+.crest-link:hover{color:var(--gold)}
+.crest-btn{padding:calc(10*var(--u)) calc(20*var(--u));border:1px solid var(--gold);color:var(--gold);font-size:calc(10.5*var(--u));letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:all .25s}
+.crest-btn:hover{background:var(--gold);color:var(--ink)}
+
+/* Centered Architectural Hero */
+.hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 calc(48*var(--u));pointer-events:none}
+.hero .eyebrow{font-family:var(--serif);font-style:italic;font-size:calc(28*var(--u));color:var(--gold);margin-bottom:calc(10*var(--u))}
+.hero .h1{font-family:var(--serif);font-size:calc(92*var(--u));font-weight:400;line-height:.94;letter-spacing:.02em;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.hero .sub{margin-top:calc(18*var(--u));font-size:calc(12*var(--u));letter-spacing:.28em;text-transform:uppercase;color:rgba(251,247,240,.82)}
+.hero-cta{margin-top:calc(28*var(--u));padding:calc(14*var(--u)) calc(32*var(--u));background:var(--gold);color:var(--ink);font-size:calc(11*var(--u));letter-spacing:.24em;font-weight:600;text-transform:uppercase;pointer-events:auto;transition:transform .25s,filter .25s}
+.hero-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+
+/* Floating Parchment-Style Tasting Card (Bottom-Left) */
+.menu-card{position:absolute;left:calc(48*var(--u));bottom:calc(44*var(--u));width:calc(400*var(--u));background:rgba(22,15,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(226,192,125,.35);padding:calc(24*var(--u));opacity:0;transform:translateY(calc(16*var(--u)));transition:opacity .5s,transform .5s}
+.menu-card.show{opacity:1;transform:none}
+.mc-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(226,192,125,.22);padding-bottom:calc(10*var(--u));margin-bottom:calc(12*var(--u))}
+.mc-roman{font-family:var(--serif);font-style:italic;font-size:calc(16*var(--u));color:var(--gold)}
+.mc-cat{font-size:calc(9.5*var(--u));letter-spacing:.24em;text-transform:uppercase;color:rgba(251,247,240,.65)}
+.mc-title{font-family:var(--serif);font-size:calc(30*var(--u));font-weight:500;line-height:1.08;margin-bottom:calc(8*var(--u))}
+.mc-desc{font-size:calc(12.5*var(--u));line-height:1.55;color:rgba(251,247,240,.8);margin-bottom:calc(14*var(--u))}
+.mc-foot{display:flex;justify-content:space-between;align-items:center;font-size:calc(10.5*var(--u));letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+/* Circular Progress Ring Button (Bottom-Right) */
+.ring-wrap{position:absolute;right:calc(48*var(--u));bottom:calc(44*var(--u));display:flex;align-items:center;gap:calc(14*var(--u))}
+.ring-btn{position:relative;width:calc(68*var(--u));height:calc(68*var(--u));border-radius:50%;background:rgba(22,15,10,.72);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:calc(9.5*var(--u));letter-spacing:.2em;font-weight:600;text-transform:uppercase;color:var(--ivory)}
+.ring-btn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-btn circle{fill:none;stroke-width:2}
+.ring-bg{stroke:rgba(226,192,125,.22)}
+.ring-fg{stroke:var(--gold);stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset .12s linear}
+
+/* Pinned tags */
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .45s;pointer-events:none}
+.tag.show{opacity:1;pointer-events:auto;cursor:pointer}
+.tag span{background:rgba(22,15,10,.76);backdrop-filter:blur(8px);border:1px solid rgba(226,192,125,.45);padding:calc(6*var(--u)) calc(12*var(--u));font-family:var(--serif);font-style:italic;font-size:calc(14*var(--u));letter-spacing:.05em;white-space:nowrap;transition:background .25s,color .25s}
+.tag.show:hover span{background:var(--gold);color:var(--ink)}
+.tag i{width:1px;background:rgba(226,192,125,.75);height:calc(34*var(--u))}
+.tag b{width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:var(--gold)}
+
+/* Full-Width Editorial Bottom Finale Strip */
+.finale-bar{position:absolute;left:calc(48*var(--u));right:calc(48*var(--u));bottom:calc(44*var(--u));background:rgba(18,12,8,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(226,192,125,.38);padding:calc(26*var(--u)) calc(32*var(--u));display:grid;grid-template-columns:1.2fr 1fr auto;align-items:center;gap:calc(28*var(--u));opacity:0;transform:translateY(calc(24*var(--u)));pointer-events:none;transition:all .65s cubic-bezier(.22,1,.36,1)}
+#finale.fin-on .finale-bar{opacity:1;transform:none;pointer-events:auto}
+.fb-left small{font-size:calc(10*var(--u));letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.fb-left h2{font-family:var(--serif);font-size:calc(42*var(--u));font-weight:400;line-height:1.05;margin-top:calc(4*var(--u))}
+.fb-mid{display:flex;flex-direction:column;gap:calc(8*var(--u))}
+.fb-tabs{display:flex;gap:calc(8*var(--u));flex-wrap:wrap}
+.fb-tab{padding:calc(6*var(--u)) calc(12*var(--u));border:1px solid rgba(251,247,240,.22);font-size:calc(10*var(--u));letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:all .2s}
+.fb-tab.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.fb-price{font-family:var(--serif);font-size:calc(22*var(--u));color:var(--ivory)}
+.fb-actions{display:flex;gap:calc(10*var(--u))}
+.fb-actions a{height:calc(46*var(--u));padding:0 calc(22*var(--u));display:inline-flex;align-items:center;justify-content:center;font-size:calc(11*var(--u));letter-spacing:.2em;font-weight:600;text-transform:uppercase}
+.fb-actions .solid{background:var(--gold);color:var(--ink)}
+.fb-actions .ghost{border:1px solid rgba(251,247,240,.4)}
+
+/* Drawer & Modal */
+#drawer{position:fixed;inset:0;z-index:25;background:rgba(10,6,4,.62);backdrop-filter:blur(8px);display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .35s}
+#drawer.open{opacity:1;pointer-events:auto}
+.dpanel{width:100%;max-width:500px;height:100%;background:#18110c;border-left:1px solid rgba(226,192,125,.28);padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;transform:translateX(100%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#drawer.open .dpanel{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid rgba(251,247,240,.12)}
+.dhead-title{font-family:var(--serif);font-size:28px}
+.dclose{width:36px;height:36px;border-radius:50%;background:rgba(251,247,240,.08);display:flex;align-items:center;justify-content:center;font-size:20px}
+.course-list{display:grid;gap:12px;margin:18px 0}
+.citem{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:12px;background:rgba(251,247,240,.04);border:1px solid rgba(226,192,125,.2);cursor:pointer;transition:border-color .25s}
+.citem:hover{border-color:var(--gold)}
+.citem img{width:104px;height:66px;object-fit:cover}
+.citem small{display:block;font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:600}
+.citem b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;margin:2px 0}
+.citem p{font-size:11.5px;color:rgba(251,247,240,.72);line-height:1.4}
+.dtoggle{display:flex;gap:8px;margin-top:14px}
+.dtoggle button{flex:1;padding:8px 10px;border:1px solid rgba(251,247,240,.2);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:all .2s}
+.dtoggle button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.dcta{width:100%;height:46px;background:var(--gold);color:var(--ink);font-size:11.5px;letter-spacing:.22em;font-weight:600}
+
+#modal{position:fixed;inset:0;z-index:30;background:rgba(10,6,4,.75);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+#modal.open{opacity:1;pointer-events:auto}
+.mbox{width:100%;max-width:450px;background:#1a120d;border:1px solid rgba(226,192,125,.38);padding:32px;position:relative}
+.mclose{position:absolute;top:16px;right:18px;font-size:22px;opacity:.7}
+.mbox h3{font-family:var(--serif);font-size:32px;font-weight:400;margin-bottom:6px}
+.mbox p{font-size:13px;color:rgba(251,247,240,.75);line-height:1.5;margin-bottom:18px}
+.mbox input,.mbox select{width:100%;padding:12px 14px;margin-bottom:12px;background:rgba(251,247,240,.06);border:1px solid rgba(251,247,240,.2);color:var(--ivory);font-family:var(--sans);font-size:13px;outline:none}
+.mbox option{background:#1a120d}
+.mbox button[type=submit]{width:100%;height:46px;background:var(--gold);color:var(--ink);font-size:11.5px;letter-spacing:.22em;font-weight:600}
+
+@media (max-width:820px), (orientation:portrait) and (max-width:1024px){
+  :root{--m:min(calc(100vw / 390), calc(100vh / 760))}
+  .frame-border{inset:calc(10*var(--m))}
+  header.crest{top:calc(20*var(--m));left:calc(20*var(--m));right:calc(20*var(--m));grid-template-columns:1fr auto}
+  .crest-left{display:none}
+  .crest-logo{text-align:left}
+  .crest-logo b{font-size:calc(22*var(--m))}
+  .crest-link{display:none}
+  .crest-btn{padding:calc(8*var(--m)) calc(14*var(--m));font-size:calc(9.5*var(--m))}
+  .hero .h1{font-size:calc(46*var(--m))}
+  .menu-card{left:calc(18*var(--m));right:calc(18*var(--m));width:auto;bottom:calc(96*var(--m));padding:calc(16*var(--m))}
+  .mc-title{font-size:calc(22*var(--m))}
+  .ring-wrap{right:calc(18*var(--m));bottom:calc(20*var(--m))}
+  .ring-btn{width:calc(54*var(--m));height:calc(54*var(--m));font-size:calc(8*var(--m))}
+  .finale-bar{left:calc(18*var(--m));right:calc(18*var(--m));bottom:calc(20*var(--m));grid-template-columns:1fr;gap:calc(14*var(--m));padding:calc(18*var(--m))}
+  .fb-left h2{font-size:calc(28*var(--m))}
+  .fb-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" data-k="0"><img alt="Maison Solène Entrance" src="assets/still-0.jpeg"></div>
+  <div class="layer" data-k="1"><img alt="Candlelit Dining Room" src="assets/still-1.jpeg"></div>
+  <div class="layer" data-k="2"><img alt="Open Kitchen Pass" src="assets/still-2.jpeg"></div>
+  <div class="layer" data-k="3"><img alt="Course 01 Amuse-Bouche" src="assets/still-3.jpeg"></div>
+  <div class="layer" data-k="4"><img alt="Course 02 Seared Scallop" src="assets/still-4.jpeg"></div>
+  <div class="layer" data-k="5"><img alt="Course 03 Wagyu & Truffle" src="assets/still-5.jpeg"></div>
+  <div class="layer" data-k="6"><img alt="Course 04 Gold-Leaf Dessert" src="assets/still-6.jpeg"></div>
+  <canvas id="flight"></canvas>
+  <div id="shade"></div>
+</div>
+
+<div id="ui">
+  <div class="frame-border"></div>
+  <header class="crest">
+    <div class="crest-left">The Rocks · Sydney</div>
+    <a href="#top" data-jump="0" class="crest-logo"><b>MAISON SOLÈNE</b><small>Five-Star Tasting Room</small></a>
+    <div class="crest-right">
+      <a href="#menu" class="crest-link" id="openMenuTop">Tasting Menu</a>
+      <button type="button" class="crest-btn" data-open-modal>Reserve</button>
+    </div>
+  </header>
+
+  <div class="hero" id="hero">
+    <div class="eyebrow">A Five-Star Evening</div>
+    <h1 class="h1">STEP INSIDE<br>THE TABLE.</h1>
+    <div class="sub">Scroll to walk through the doors, kitchen &amp; tasting courses</div>
+    <a href="#enter" data-jump="2.1" class="hero-cta">Enter Dining Room</a>
+  </div>
+
+  <!-- Floating Editorial Menu Card -->
+  <div class="menu-card" id="menuCard">
+    <div class="mc-top">
+      <span class="mc-roman" id="mcRoman">Act I</span>
+      <span class="mc-cat" id="mcCat">Dining Salon</span>
+    </div>
+    <h3 class="mc-title" id="mcTitle">Candlelit Dining Room</h3>
+    <p class="mc-desc" id="mcDesc">Velvet banquettes, sculpted travertine arches, and warm crystal stemware set for evening service.</p>
+    <div class="mc-foot">
+      <span id="mcPair">Sommelier Service</span>
+      <button type="button" id="mcMore" style="text-decoration:underline;cursor:pointer">View Full Menu</button>
+    </div>
+  </div>
+
+  <!-- Circular Progress Ring -->
+  <div class="ring-wrap" id="ringWrap">
+    <button type="button" class="ring-btn" id="openMenuRing">
+      <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="30"/><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="30"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+
+  <div id="tags">
+    <div class="tag" data-k="1" data-u=".22" data-v=".70" data-in="1.85" data-out="2.55" data-menu><span>Velvet Banquettes</span><i></i><b></b></div>
+    <div class="tag" data-k="2" data-u=".52" data-v=".60" data-in="3.25" data-out="4.05" data-menu><span>Chef’s Open Pass</span><i></i><b></b></div>
+    <div class="tag" data-k="3" data-u=".48" data-v=".62" data-in="4.85" data-out="5.65" data-menu><span>Course I · Caviar Tartlet</span><i></i><b></b></div>
+    <div class="tag" data-k="4" data-u=".48" data-v=".62" data-in="6.35" data-out="7.15" data-menu><span>Course II · Hokkaido Scallop</span><i></i><b></b></div>
+    <div class="tag" data-k="5" data-u=".48" data-v=".62" data-in="7.85" data-out="8.65" data-menu><span>Course III · MB9+ Wagyu</span><i></i><b></b></div>
+  </div>
+
+  <!-- Full-Width Editorial Bottom Finale Strip -->
+  <div id="finale">
+    <div class="finale-bar">
+      <div class="fb-left">
+        <small>Final Course · Reserve Tonight</small>
+        <h2>An Evening to Remember.</h2>
+      </div>
+      <div class="fb-mid">
+        <div class="fb-tabs" id="finTabs">
+          <button type="button" class="fb-tab on" data-res="0">Chef’s Tasting</button>
+          <button type="button" class="fb-tab" data-res="1">+ Wine Pairing</button>
+          <button type="button" class="fb-tab" data-res="2">Private Table</button>
+        </div>
+        <div class="fb-price" id="finPrice">$245 pp · 7 Courses</div>
+      </div>
+      <div class="fb-actions">
+        <a class="solid" href="#reserve" data-open-modal>Reserve Table</a>
+        <a class="ghost" href="#replay" data-jump="0">Replay</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tasting Menu Drawer -->
+<div id="drawer" aria-hidden="true">
+  <div class="dpanel">
+    <div>
+      <div class="dhead">
+        <div class="dhead-title">Tasting Menu</div>
+        <button class="dclose" id="dClose" aria-label="Close">×</button>
+      </div>
+      <div class="dtoggle" id="menuToggle">
+        <button type="button" class="on" data-mtype="classic">Classic Tasting</button>
+        <button type="button" data-mtype="botanical">Zero-Proof Pairing</button>
+      </div>
+      <div class="course-list" id="courseList">
+        <div class="citem" data-jump-close="5.1">
+          <img src="assets/still-3.jpeg" alt="Course I">
+          <div><small>Course I · Amuse-Bouche</small><b>Sea Urchin &amp; Oscietra Caviar</b><p>Buckwheat tartlet, Krug Grande Cuvée.</p></div>
+        </div>
+        <div class="citem" data-jump-close="6.7">
+          <img src="assets/still-4.jpeg" alt="Course II">
+          <div><small>Course II · Entrée</small><b>Hokkaido Scallop Crudo</b><p>Champagne beurre blanc, Chablis Premier Cru.</p></div>
+        </div>
+        <div class="citem" data-jump-close="8.2">
+          <img src="assets/still-5.jpeg" alt="Course III">
+          <div><small>Course III · Main</small><b>MB9+ Wagyu &amp; Black Truffle</b><p>Perigord truffle jus, Central Otago Pinot Noir.</p></div>
+        </div>
+        <div class="citem" data-jump-close="9.6">
+          <img src="assets/still-6.jpeg" alt="Course IV">
+          <div><small>Course IV · Finale</small><b>Valrhona Gold-Leaf Mille-Feuille</b><p>Hazelnut praline, aged Tawny.</p></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="dcta" id="dBook">RESERVE A TABLE</button>
+  </div>
+</div>
+
+<!-- Reservation Modal -->
+<div id="modal">
+  <div class="mbox">
+    <button class="mclose" id="mClose" aria-label="Close">×</button>
+    <h3>Reserve a Table</h3>
+    <p>Join us at Maison Solène for our seasonal five-star tasting menu.</p>
+    <form id="resForm">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <select>
+        <option>Chef’s Tasting Menu ($245 pp)</option>
+        <option>Chef’s Tasting + Sommelier Pairing ($410 pp)</option>
+        <option>Private Chef’s Table (Up to 10 Guests)</option>
+      </select>
+      <input type="text" placeholder="Preferred Date &amp; Time (e.g. Friday 7:30 PM)" required>
+      <button type="submit">CONFIRM RESERVATION</button>
+    </form>
+  </div>
+</div>
+
+<div id="scroller"></div>
+
+<script>
+(()=>{
+const T_END=10,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const K={
+ 0:[[0,1,1,0,0],[1.0,1,1.0,0,0],[1.5,0,1.25,0,0]],
+ 1:[[1.4,0,1.0,0,0],[2.05,1,1.04,0,0],[2.6,0,1.15,0,0]],
+ 2:[[2.5,0,1.0,0,0],[3.4,1,1.03,0,0],[4.1,0,1.15,0,0]],
+ 3:[[4.0,0,1.0,0,0],[5.0,1,1.03,0,0],[5.7,0,1.06,0,0]],
+ 4:[[5.6,0,1.0,0,0],[6.5,1,1.03,0,0],[7.2,0,1.06,0,0]],
+ 5:[[7.1,0,1.0,0,0],[8.0,1,1.03,0,0],[8.7,0,1.06,0,0]],
+ 6:[[8.6,0,1.05,0,0],[9.2,1,1.02,0,0],[10,1,1.0,0,0]]
+};
+let IMG_AR=16/9;
+const layers=[...document.querySelectorAll('.layer')];
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function sample(keys,t){
+  if(t<=keys[0][0])return keys[0].slice(1).map((v,i)=>i===0?(keys[0][0]===0?v:0):v);
+  const last=keys[keys.length-1];
+  if(t>=last[0])return last.slice(1).map((v,i)=>i===0?(last[0]>=T_END?v:0):v);
+  for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a[0]&&t<=b[0]){const e=ease((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*e);}}
+}
+const state={};
+const CLIP_URLS=[0,1,2,3,4,5].map(i=>new URL(`assets/clip-${i}.mp4`,location.href).href);
+const cv=document.getElementById('flight'),cx=cv.getContext('2d');
+const SMALL=()=>Math.min(innerWidth,innerHeight)<820;
+const SPANS=[[1.0,2.05],[2.45,3.45],[3.95,4.95],[5.55,6.45],[7.05,7.95],[8.55,9.2]];
+function videoAt(t){
+  if(t<SPANS[0][0])return null;
+  for(let c=0;c<SPANS.length;c++){const [a,b]=SPANS[c];const nx=c+1<SPANS.length?SPANS[c+1][0]:9.45;
+    if(t>=a&&t<b)return {c,p:(t-a)/(b-a)};
+    if(t>=b&&t<nx)return {c,p:1};}
+  return null;
+}
+const ENC_SRC=`onmessage=async e=>{const {i,bmp,cw,ch}=e.data;const oc=new OffscreenCanvas(cw,ch),x=oc.getContext('2d');x.drawImage(bmp,0,0,cw,ch);bmp.close();postMessage({i,blob:await oc.convertToBlob({type:'image/jpeg',quality:.88})});};`;
+const WORKER_SRC=`importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+const ENC_SRC=${JSON.stringify(ENC_SRC)};
+onmessage=async e=>{const {url,cw,ch}=e.data;try{
+ const encURL=URL.createObjectURL(new Blob([ENC_SRC],{type:'text/javascript'}));const encs=Array.from({length:3},()=>new Worker(encURL));let out=0;
+ encs.forEach(w=>w.onmessage=m=>{out--;postMessage(m.data)});
+ const buf=await (await fetch(url,{mode:'cors'})).arrayBuffer();buf.fileStart=0;
+ const mp4=MP4Box.createFile();let track=null;const samples=[];
+ mp4.onReady=info=>{track=info.videoTracks[0];mp4.setExtractionOptions(track.id,null,{nbSamples:100000});mp4.start()};
+ mp4.onSamples=(id,u,s)=>{for(const x of s)samples.push(x)};mp4.appendBuffer(buf);mp4.flush();
+ const trak=mp4.getTrackById(track.id);const entry=trak.mdia.minf.stbl.stsd.entries[0];const box=entry.avcC||entry.hvcC;
+ const ds=new DataStream(undefined,0,DataStream.BIG_ENDIAN);box.write(ds);const desc=new Uint8Array(ds.buffer,8);
+ postMessage({total:samples.length});
+ let n=0;const pend=[];
+ const dec=new VideoDecoder({output:f=>{const i=n++;out++;pend.push(createImageBitmap(f).then(b=>{f.close();encs[i%3].postMessage({i,bmp:b,cw,ch},[b])}))},error:err=>postMessage({err:String(err)})});
+ dec.configure({codec:track.codec,codedWidth:track.video.width,codedHeight:track.video.height,description:desc});
+ const wait=()=>new Promise(r=>setTimeout(r,4));
+ for(const s of samples){while(out>16||dec.decodeQueueSize>6)await wait();dec.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:s.cts*1e6/s.timescale,duration:s.duration*1e6/s.timescale,data:s.data}))}
+ await dec.flush();await Promise.all(pend);while(out>0)await wait();dec.close();encs.forEach(w=>w.terminate());postMessage({done:true,n});
+}catch(err){postMessage({err:String(err)})}};`;
+const clips=CLIP_URLS.map(()=>({slots:[],avail:0,total:0,done:false}));
+function loadClip(c){return new Promise(res=>{
+  if(!('VideoDecoder' in window)){res();return}
+  const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})));const C=clips[c];
+  const cw=SMALL()?1280:1600,ch=SMALL()?720:900;
+  w.onmessage=e=>{const m=e.data;if(m.total)C.total=m.total;
+    if(m.blob){C.slots[m.i]=m.blob;while(C.slots[C.avail])C.avail++;}
+    if(m.done||m.err){C.done=true;w.terminate();res()}};
+  w.postMessage({url:CLIP_URLS[c],cw,ch});})}
+(async()=>{await Promise.all([loadClip(0),loadClip(1)]);await Promise.all([loadClip(2),loadClip(3)]);await Promise.all([loadClip(4),loadClip(5)])})();
+const bmp=new Map();let inflight=0,wantList=[];const CACHE=SMALL()?40:70;
+const keyOf=(c,i)=>c*1000+i;
+function startDecode(k){const c=Math.floor(k/1000),i=k%1000;const e={b:null};bmp.set(k,e);inflight++;
+  createImageBitmap(clips[c].slots[i]).then(b=>{inflight--;if(bmp.get(k)===e)e.b=b;else b.close();pump()},()=>{inflight--;bmp.delete(k);pump()});
+  while(bmp.size>CACHE){const o=bmp.keys().next().value,v=bmp.get(o);if(v.b&&v.b!==lastB)v.b.close();bmp.delete(o)}}
+function pump(){for(const k of wantList){if(inflight>=6)break;const c=Math.floor(k/1000),i=k%1000;if(i<clips[c].avail&&!bmp.has(k))startDecode(k)}}
+function want(list){wantList=list;for(let j=list.length-1;j>=0;j--){const e=bmp.get(list[j]);if(e){bmp.delete(list[j]);bmp.set(list[j],e)}}pump()}
+let lastB=null,drawnKey='',flightOn=false;
+function drawFlight(t,tTo){
+  const v=videoAt(t);
+  const W=innerWidth,H=innerHeight;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;drawnKey=''}
+  if(!v){cv.style.opacity='0';flightOn=false;return false}
+  const C=clips[v.c];const n=C.total||100;
+  if(!C.avail){cv.style.opacity='0';flightOn=false;return false}
+  const f=Math.min(n-1,v.p*(n-1)),i=Math.min(C.avail-1,Math.round(f));
+  const vt=videoAt(tTo)||v;const list=[];
+  const tf=vt.c===v.c?Math.round(Math.min(n-1,vt.p*(n-1))):(vt.c>v.c?n-1:0);const dir=tf>=i?1:-1;
+  for(let k=0;k<=Math.abs(tf-i)+12&&list.length<CACHE-10;k++){const q=i+dir*k;if(q>=0&&q<C.avail)list.push(keyOf(v.c,q))}
+  want(list);
+  let e=bmp.get(keyOf(v.c,i)),B=e&&e.b;
+  if(!B){for(let d=1;d<6&&!B;d++){for(const q of [i-d,i+d]){const x=bmp.get(keyOf(v.c,q));if(x&&x.b){B=x.b;break}}}}
+  if(!B)B=lastB;if(!B){cv.style.opacity='0';flightOn=false;return false}
+  const fade=t<9.2?1:Math.max(0,1-(t-9.2)/0.25);
+  cv.style.opacity=fade.toFixed(3);flightOn=fade>=1;
+  const dk=W+'x'+H;if(B===lastB&&drawnKey===dk)return flightOn;
+  const s=Math.max(W/B.width,H/B.height),dw=B.width*s,dh=B.height*s;
+  cx.drawImage(B,(W-dw)/2,(H-dh)/2,dw,dh);lastB=B;drawnKey=dk;
+  return flightOn;
+}
+function mapPoint(k,u,v){
+  const W=innerWidth,H=innerHeight,s=(flightOn&&k!=6)?{o:1,sc:1,px:0,py:0}:state[k];
+  let iw,ih; if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}
+  const x0=(W-iw)/2+u*iw, y0=(H-ih)/2+v*ih;
+  return [W/2+(x0-W/2)*s.sc+s.px*W, H/2+(y0-H/2)*s.sc+s.py*H, s.o];
+}
+
+const $=id=>document.getElementById(id);
+const hero=$('hero'),menuCard=$('menuCard'),mcRoman=$('mcRoman'),mcCat=$('mcCat'),mcTitle=$('mcTitle'),mcDesc=$('mcDesc'),mcPair=$('mcPair');
+const ringFg=$('ringFg'),ringWrap=$('ringWrap'),finale=$('finale');
+const tags=[...document.querySelectorAll('.tag')];
+
+const ACTS=[
+  {t:1.4,roman:'Act I',cat:'Dining Salon',title:'Candlelit Dining Room',desc:'Velvet banquettes, sculpted travertine arches, and crystal stemware set for evening service.',pair:'Sommelier Service'},
+  {t:2.8,roman:'Act II',cat:'Culinary Theatre',title:'The Open Kitchen Pass',desc:'Chefs plate over wood fire under warm copper heat lamps as service unfolds.',pair:'Wood-Fired Hearth'},
+  {t:4.4,roman:'Course I',cat:'Amuse-Bouche',title:'Sea Urchin & Oscietra Caviar',desc:'Hand-pressed buckwheat tartlet layered with cultured cream and Tasmanian uni.',pair:'Krug Grande Cuvée'},
+  {t:6.0,roman:'Course II',cat:'Entrée',title:'Hokkaido Scallop Crudo',desc:'Pan-seared scallop in champagne beurre blanc with native finger lime pearls.',pair:'Chablis Premier Cru'},
+  {t:7.5,roman:'Course III',cat:'Main Course',title:'MB9+ Wagyu & Truffle',desc:'Charred baby leek, shaved Perigord black truffle, and aged red-wine jus.',pair:'Central Otago Pinot Noir'},
+  {t:9.0,roman:'Course IV',cat:'Sweet Finale',title:'Valrhona Gold Mille-Feuille',desc:'Crisp caramelized puff pastry, hazelnut praline cream, and edible 24k gold.',pair:'Aged Tawny'}
+];
+
+function render(t){
+  const W=innerWidth,H=innerHeight;
+  for(const L of layers){const k=L.dataset.k;let [o,sc,px,py]=sample(K[k],t);state[k]={o,sc,px,py};
+    L.style.opacity=o.toFixed(3);L.style.transform=`translate(${(px*W).toFixed(1)}px,${(py*H).toFixed(1)}px) scale(${sc.toFixed(4)})`;L.style.visibility=o>0.001?'visible':'hidden';}
+  drawFlight(t,target);
+
+  const hk=Math.min(1,Math.max(0,(t-0.75)/0.5));
+  hero.style.opacity=(1-hk).toFixed(3);
+  hero.style.filter=hk>0?`blur(${(10*hk).toFixed(2)}px)`:'none';
+  hero.style.transform=`translateY(${(-24*hk).toFixed(1)}px)`;
+  hero.style.pointerEvents=hk>.5?'none':'auto';
+
+  let act=null;for(const a of ACTS)if(t>=a.t)act=a;
+  const showCard=t>=1.5&&t<9.35;
+  menuCard.classList.toggle('show',showCard);
+  if(act&&showCard){mcRoman.textContent=act.roman;mcCat.textContent=act.cat;mcTitle.textContent=act.title;mcDesc.textContent=act.desc;mcPair.textContent=act.pair}
+
+  ringFg.style.strokeDashoffset=(188.5*(1-t/T_END)).toFixed(1);
+  ringWrap.style.opacity=t>=9.35?'0':'1';
+  ringWrap.style.pointerEvents=t>=9.35?'none':'auto';
+
+  for(const g of tags){const k=g.dataset.k;const [x,y,o]=mapPoint(k,+g.dataset.u,+g.dataset.v);
+    const hw=g.offsetWidth/2+8;g.style.left=Math.min(W-hw,Math.max(hw,x)).toFixed(1)+'px';g.style.top=y.toFixed(1)+'px';g.classList.toggle('show',t>=+g.dataset.in&&t<+g.dataset.out&&(o>.4||flightOn));}
+
+  finale.classList.toggle('fin-on',t>=9.35);
+}
+
+let target=0,cur=0;
+const maxScroll=()=>document.documentElement.scrollHeight-innerHeight;
+function readScroll(){target=Math.min(T_END,Math.max(0,scrollY/(maxScroll()*0.96)*T_END))}
+addEventListener('scroll',readScroll,{passive:true});
+function sizeImgs(){const W=innerWidth,H=innerHeight;let iw,ih;if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}const st=document.getElementById('stage').style;st.setProperty('--iw',Math.ceil(iw)+'px');st.setProperty('--ih',Math.ceil(ih)+'px')}
+sizeImgs();addEventListener('resize',()=>{sizeImgs();readScroll();render(cur)});
+readScroll();cur=target;
+function loop(){cur+=(target-cur)*(RM?1:0.085);if(Math.abs(target-cur)<0.0005)cur=target;render(cur);requestAnimationFrame(loop)}
+render(cur);requestAnimationFrame(loop);
+
+function jumpTo(t){window.scrollTo({top:(t/T_END)*(maxScroll()*0.96),behavior:'smooth'})}
+document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();jumpTo(parseFloat(el.dataset.jump))}));
+
+const drawer=$('drawer'),modal=$('modal'),resForm=$('resForm'),resSelect=resForm.querySelector('select');
+const openDrawer=()=>{drawer.classList.add('open');drawer.setAttribute('aria-hidden','false')};
+const closeDrawer=()=>{drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')};
+[$('openMenuTop'),$('openMenuRing'),$('mcMore')].forEach(el=>el&&el.addEventListener('click',e=>{e.preventDefault();openDrawer()}));
+$('dClose').addEventListener('click',closeDrawer);
+drawer.addEventListener('click',e=>{if(e.target===drawer)closeDrawer()});
+document.querySelectorAll('[data-menu]').forEach(el=>el.addEventListener('click',openDrawer));
+document.querySelectorAll('[data-jump-close]').forEach(el=>el.addEventListener('click',()=>{closeDrawer();jumpTo(parseFloat(el.dataset.jumpClose))}));
+$('dBook').addEventListener('click',()=>{closeDrawer();modal.classList.add('open')});
+
+const FIN_DATA=['$245 pp · 7 Courses','$410 pp · + Sommelier Pairing','$2,800 · Private Table (Up to 10)'];
+const finTabs=[...document.querySelectorAll('.fb-tab')];
+finTabs.forEach(btn=>btn.addEventListener('click',()=>{const i=+btn.dataset.res;finTabs.forEach(b=>b.classList.toggle('on',b===btn));$('finPrice').textContent=FIN_DATA[i];if(resSelect&&resSelect.options[i])resSelect.selectedIndex=i;}));
+document.querySelectorAll('[data-open-modal]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();modal.classList.add('open')}));
+$('mClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+resForm.addEventListener('submit',e=>{e.preventDefault();resForm.innerHTML='<p style="color:#e2c07d;font-weight:600;padding:12px 0">Reservation request received. Our maître d’ will confirm shortly.</p>';setTimeout(()=>modal.classList.remove('open'),1600)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();modal.classList.remove('open')}});
+
+const menuToggleBtns=[...document.querySelectorAll('#menuToggle button')];
+const courseCards=[...document.querySelectorAll('#courseList .citem p')];
+const PAIRINGS={
+  classic:[
+    'Buckwheat tartlet, Krug Grande Cuvée.',
+    'Champagne beurre blanc, Chablis Premier Cru.',
+    'Perigord truffle jus, Central Otago Pinot Noir.',
+    'Hazelnut praline, aged Tawny.'
+  ],
+  botanical:[
+    'Buckwheat tartlet, Non-Alcoholic Yuzu & Jasmine Fizz.',
+    'Champagne beurre blanc, Cold-Brewed White Tea Infusion.',
+    'Perigord truffle jus, Fermented Blackberry & Smoked Oak.',
+    'Hazelnut praline, Roasted Dandelion & Fig Elixir.'
+  ]
+};
+menuToggleBtns.forEach(btn=>btn.addEventListener('click',()=>{
+  const type=btn.dataset.mtype;
+  menuToggleBtns.forEach(b=>b.classList.toggle('on',b===btn));
+  courseCards.forEach((p,i)=>{if(PAIRINGS[type][i])p.textContent=PAIRINGS[type][i]});
+}));
+const heroImg=document.querySelector('.layer img');
+heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs()}});
+})();
+</script>
+</body>
+</html>

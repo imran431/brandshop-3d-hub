@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper Bar &amp; Distillery — Speakeasy &amp; Small-Batch Spirits</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0907;--stage:#150e0a;--copper:#e08a4b;--ivory:#f7efe6;--ink:#140c08;
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+  --display:"Space Grotesk",system-ui,sans-serif;--mono:"Space Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ivory);font-family:var(--display);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#scroller{height:1080vh}
+#stage{position:fixed;inset:0;overflow:hidden;background:var(--stage)}
+.layer{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.layer img{position:absolute;left:50%;top:50%;width:var(--iw,100vw);height:var(--ih,100vh);transform:translate(-50%,-50%);display:block;max-width:none}
+#flight{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,9,7,.68) 0%,rgba(13,9,7,.08) 28%,rgba(13,9,7,0) 72%,rgba(13,9,7,.55) 100%)}
+
+#ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+#ui a,#ui button{pointer-events:auto}
+
+/* Left Vertical Docked Rail */
+aside.dock{position:fixed;left:0;top:0;bottom:0;width:calc(74*var(--u));background:rgba(15,10,7,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid rgba(224,138,75,.28);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(24*var(--u)) 0;z-index:10}
+.dock-brand{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:calc(12*var(--u));font-weight:700;letter-spacing:.32em;color:var(--copper)}
+.dock-steps{display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.dock-step{width:calc(34*var(--u));height:calc(34*var(--u));border-radius:calc(8*var(--u));font-family:var(--mono);font-size:calc(11*var(--u));font-weight:700;color:rgba(247,239,230,.5);border:1px solid transparent;transition:all .25s;display:flex;align-items:center;justify-content:center}
+.dock-step:hover{color:var(--ivory);border-color:rgba(224,138,75,.4)}
+.dock-step.on{background:var(--copper);color:var(--ink)}
+.dock-vip{width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;background:rgba(224,138,75,.16);border:1px solid var(--copper);color:var(--copper);font-family:var(--mono);font-size:calc(10*var(--u));font-weight:700;transition:all .25s}
+.dock-vip:hover{background:var(--copper);color:var(--ink)}
+
+/* Top-Right Floating Pill Bar */
+.top-pills{position:absolute;top:calc(28*var(--u));right:calc(40*var(--u));display:flex;align-items:center;gap:calc(10*var(--u))}
+.pill-btn{padding:calc(10*var(--u)) calc(18*var(--u));border-radius:999px;background:rgba(15,10,7,.72);backdrop-filter:blur(10px);border:1px solid rgba(247,239,230,.2);font-family:var(--mono);font-size:calc(11*var(--u));letter-spacing:.14em;text-transform:uppercase;transition:border-color .25s}
+.pill-btn:hover{border-color:var(--copper)}
+.pill-cta{padding:calc(10*var(--u)) calc(22*var(--u));border-radius:999px;background:var(--copper);color:var(--ink);font-family:var(--mono);font-size:calc(11*var(--u));font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+
+/* Bold Asymmetric Hero */
+.hero{position:absolute;left:calc(114*var(--u));bottom:calc(52*var(--u));max-width:calc(760*var(--u))}
+.hero .badge{display:inline-block;padding:calc(6*var(--u)) calc(12*var(--u));background:var(--copper);color:var(--ink);font-family:var(--mono);font-size:calc(10.5*var(--u));font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:calc(16*var(--u))}
+.hero .h1{font-size:calc(88*var(--u));font-weight:700;line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+.hero .sub{margin-top:calc(14*var(--u));font-size:calc(15*var(--u));color:rgba(247,239,230,.8);max-width:calc(480*var(--u));line-height:1.5}
+.hero-go{margin-top:calc(22*var(--u));display:inline-flex;align-items:center;gap:calc(12*var(--u));padding:calc(14*var(--u)) calc(24*var(--u));border:1.5px solid var(--ivory);font-family:var(--mono);font-size:calc(12*var(--u));font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:all .25s}
+.hero-go:hover{background:var(--ivory);color:var(--ink)}
+
+/* Top-Right Corner Stamp (replaces bottom-left HUD) */
+.stamp{position:absolute;right:calc(40*var(--u));bottom:calc(44*var(--u));max-width:calc(430*var(--u));text-align:right;opacity:0;transform:translateX(calc(20*var(--u)));transition:all .45s cubic-bezier(.22,1,.36,1)}
+.stamp.show{opacity:1;transform:none}
+.stamp-num{font-family:var(--mono);font-size:calc(11*var(--u));color:var(--copper);letter-spacing:.22em;font-weight:700;margin-bottom:calc(6*var(--u))}
+.stamp-title{font-size:calc(36*var(--u));font-weight:700;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:calc(10*var(--u))}
+.stamp-notes{display:flex;justify-content:flex-end;gap:calc(6*var(--u));flex-wrap:wrap}
+.stamp-notes span{padding:calc(5*var(--u)) calc(10*var(--u));background:rgba(15,10,7,.72);border:1px solid rgba(224,138,75,.38);font-family:var(--mono);font-size:calc(10*var(--u));letter-spacing:.12em;text-transform:uppercase}
+
+/* Pinned tags */
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .4s;pointer-events:none}
+.tag.show{opacity:1;pointer-events:auto;cursor:pointer}
+.tag span{background:var(--ink);border:1.5px solid var(--copper);color:var(--ivory);padding:calc(6*var(--u)) calc(11*var(--u));font-family:var(--mono);font-size:calc(10*var(--u));font-weight:700;letter-spacing:.15em;white-space:nowrap;transition:all .2s}
+.tag.show:hover span{background:var(--copper);color:var(--ink)}
+.tag i{width:1.5px;background:var(--copper);height:calc(34*var(--u))}
+.tag b{width:calc(8*var(--u));height:calc(8*var(--u));background:var(--copper)}
+
+/* VIP Ticket Finale (Left of Tasting Flight) */
+.vip-ticket{position:absolute;left:calc(114*var(--u));top:50%;transform:translateY(-45%) scale(.96);width:calc(460*var(--u));background:rgba(18,12,9,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px dashed rgba(224,138,75,.65);border-radius:calc(16*var(--u));padding:calc(28*var(--u));opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.22,1,.36,1)}
+#finale.fin-on .vip-ticket{opacity:1;transform:translateY(-50%) scale(1);pointer-events:auto}
+.vt-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:calc(10*var(--u));letter-spacing:.22em;color:var(--copper);text-transform:uppercase;padding-bottom:calc(14*var(--u));border-bottom:1px dashed rgba(247,239,230,.2)}
+.vt-title{font-size:calc(44*var(--u));font-weight:700;line-height:.96;text-transform:uppercase;letter-spacing:-.02em;margin:calc(16*var(--u)) 0 calc(10*var(--u))}
+.vt-sub{font-size:calc(13.5*var(--u));color:rgba(247,239,230,.78);line-height:1.5;margin-bottom:calc(18*var(--u))}
+.vt-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(6*var(--u));margin-bottom:calc(16*var(--u))}
+.vt-tab{padding:calc(9*var(--u)) calc(6*var(--u));border:1px solid rgba(247,239,230,.2);border-radius:calc(6*var(--u));font-family:var(--mono);font-size:calc(10*var(--u));font-weight:700;text-transform:uppercase;text-align:center;transition:all .2s}
+.vt-tab.on{background:var(--copper);color:var(--ink);border-color:var(--copper)}
+.vt-price{font-family:var(--mono);font-size:calc(20*var(--u));font-weight:700;color:var(--ivory);margin-bottom:calc(16*var(--u))}
+.vt-actions{display:flex;gap:calc(10*var(--u))}
+.vt-actions a{height:calc(44*var(--u));padding:0 calc(18*var(--u));border-radius:calc(6*var(--u));display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:calc(11*var(--u));font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.vt-actions .solid{background:var(--copper);color:var(--ink);flex:1}
+.vt-actions .ghost{border:1px solid rgba(247,239,230,.35)}
+
+/* Drawer & Modal */
+#drawer{position:fixed;inset:0;z-index:25;background:rgba(10,6,4,.65);backdrop-filter:blur(8px);display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .35s}
+#drawer.open{opacity:1;pointer-events:auto}
+.dpanel{width:100%;max-width:500px;height:100%;background:#150e0a;border-left:1px solid rgba(224,138,75,.3);padding:28px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;transform:translateX(100%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#drawer.open .dpanel{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid rgba(247,239,230,.12)}
+.dhead-title{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.dclose{width:36px;height:36px;border-radius:50%;background:rgba(247,239,230,.08);display:flex;align-items:center;justify-content:center;font-size:20px}
+.course-list{display:grid;gap:12px;margin:18px 0}
+.citem{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:12px;border-radius:10px;background:rgba(247,239,230,.04);border:1px solid rgba(224,138,75,.2);cursor:pointer;transition:border-color .25s}
+.citem:hover{border-color:var(--copper)}
+.citem img{width:104px;height:66px;object-fit:cover;border-radius:6px}
+.citem small{display:block;font-family:var(--mono);font-size:10px;color:var(--copper);text-transform:uppercase;font-weight:700}
+.citem b{display:block;font-size:15px;font-weight:700;margin:2px 0}
+.citem p{font-size:12px;color:rgba(247,239,230,.72);line-height:1.4}
+.dcta{width:100%;height:46px;background:var(--copper);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;border-radius:8px}
+
+#modal{position:fixed;inset:0;z-index:30;background:rgba(10,6,4,.75);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+#modal.open{opacity:1;pointer-events:auto}
+.mbox{width:100%;max-width:440px;background:#17100c;border:1px solid rgba(224,138,75,.4);padding:30px;position:relative;border-radius:14px}
+.mclose{position:absolute;top:16px;right:18px;font-size:22px;opacity:.7}
+.mbox h3{font-size:26px;font-weight:700;text-transform:uppercase;margin-bottom:6px}
+.mbox p{font-size:13px;color:rgba(247,239,230,.75);line-height:1.5;margin-bottom:18px}
+.mbox input,.mbox select{width:100%;padding:12px 14px;margin-bottom:12px;background:rgba(247,239,230,.07);border:1px solid rgba(247,239,230,.2);color:var(--ivory);font-family:var(--display);font-size:13px;border-radius:8px;outline:none}
+.mbox option{background:#17100c}
+.mbox button[type=submit]{width:100%;height:46px;background:var(--copper);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;border-radius:8px}
+
+@media (max-width:820px), (orientation:portrait) and (max-width:1024px){
+  :root{--m:min(calc(100vw / 390), calc(100vh / 760))}
+  aside.dock{width:calc(46*var(--m));padding:calc(14*var(--m)) 0}
+  .dock-brand{font-size:calc(9*var(--m))}
+  .dock-step{width:calc(26*var(--m));height:calc(26*var(--m));font-size:calc(9*var(--m))}
+  .dock-vip{width:calc(30*var(--m));height:calc(30*var(--m));font-size:calc(8*var(--m))}
+  .top-pills{top:calc(16*var(--m));right:calc(16*var(--m));gap:calc(6*var(--m))}
+  .pill-btn,.pill-cta{padding:calc(7*var(--m)) calc(12*var(--m));font-size:calc(9*var(--m))}
+  .hero{left:calc(62*var(--m));right:calc(16*var(--m));bottom:calc(36*var(--m))}
+  .hero .h1{font-size:calc(42*var(--m))}
+  .stamp{right:calc(16*var(--m));left:calc(62*var(--m));bottom:calc(28*var(--m));text-align:left}
+  .stamp-title{font-size:calc(24*var(--m))}
+  .stamp-notes{justify-content:flex-start}
+  .vip-ticket{left:calc(58*var(--m));right:calc(16*var(--m));width:auto;padding:calc(16*var(--m))}
+  .vt-title{font-size:calc(28*var(--m))}
+  .vt-tabs{grid-template-columns:1fr}
+  .vt-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" data-k="0"><img alt="Vesper Speakeasy Entrance" src="assets/still-0.jpeg"></div>
+  <div class="layer" data-k="1"><img alt="Backlit Brass Bar & Velvet Lounge" src="assets/still-1.jpeg"></div>
+  <div class="layer" data-k="2"><img alt="Mixologist Crafting Smoked Cocktail" src="assets/still-2.jpeg"></div>
+  <div class="layer" data-k="3"><img alt="Copper Distillery Pot Stills" src="assets/still-3.jpeg"></div>
+  <div class="layer" data-k="4"><img alt="Smoked Old Fashioned" src="assets/still-4.jpeg"></div>
+  <div class="layer" data-k="5"><img alt="Botanical Yuzu Gin Sour" src="assets/still-5.jpeg"></div>
+  <div class="layer" data-k="6"><img alt="VIP Booth Spirit Flight" src="assets/still-6.jpeg"></div>
+  <canvas id="flight"></canvas>
+  <div id="shade"></div>
+</div>
+
+<div id="ui">
+  <!-- Left Vertical Docked Rail -->
+  <aside class="dock">
+    <a href="#top" data-jump="0" class="dock-brand">VESPER // MELB</a>
+    <div class="dock-steps" id="dockSteps">
+      <button type="button" class="dock-step on" data-jump="0">00</button>
+      <button type="button" class="dock-step" data-jump="2.1">01</button>
+      <button type="button" class="dock-step" data-jump="3.5">02</button>
+      <button type="button" class="dock-step" data-jump="5.0">03</button>
+      <button type="button" class="dock-step" data-jump="6.6">04</button>
+      <button type="button" class="dock-step" data-jump="8.1">05</button>
+      <button type="button" class="dock-step" data-jump="9.6">06</button>
+    </div>
+    <button type="button" class="dock-vip" data-open-modal>VIP</button>
+  </aside>
+
+  <!-- Top-Right Pill Controls -->
+  <div class="top-pills">
+    <button type="button" class="pill-btn" id="openMenu">House Pours</button>
+    <button type="button" class="pill-cta" data-open-modal>Book Booth</button>
+  </div>
+
+  <!-- Asymmetric Bottom-Left Hero -->
+  <div class="hero" id="hero">
+    <span class="badge">Flinders Lane · Till 2AM</span>
+    <h1 class="h1">SMALL BATCH.<br>AFTER DARK.</h1>
+    <p class="sub">Scroll to step through the hidden laneway door into our brass bar, copper stillhouse, and signature pours.</p>
+    <a href="#enter" data-jump="2.1" class="hero-go">Enter Speakeasy →</a>
+  </div>
+
+  <!-- Bottom-Right Corner Stamp -->
+  <div class="stamp" id="stamp">
+    <div class="stamp-num" id="stNum">— 01 / THE LOUNGE</div>
+    <div class="stamp-title" id="stTitle">Backlit Brass Bar</div>
+    <div class="stamp-notes" id="stNotes"><span>320+ Spirits</span><span>Velvet Booths</span><span>Onyx Bar</span></div>
+  </div>
+
+  <div id="tags">
+    <div class="tag" data-k="1" data-u=".20" data-v=".38" data-in="1.85" data-out="2.55" data-menu><span>BOTTLE LIBRARY</span><i></i><b></b></div>
+    <div class="tag" data-k="2" data-u=".50" data-v=".58" data-in="3.25" data-out="4.0" data-menu><span>SMOKED POUR</span><i></i><b></b></div>
+    <div class="tag" data-k="3" data-u=".31" data-v=".48" data-in="4.75" data-out="5.6" data-menu><span>COPPER POT STILLS</span><i></i><b></b></div>
+    <div class="tag" data-k="4" data-u=".50" data-v=".60" data-in="6.35" data-out="7.1" data-menu><span>OLD FASHIONED · $28</span><i></i><b></b></div>
+    <div class="tag" data-k="5" data-u=".50" data-v=".58" data-in="7.85" data-out="8.6" data-menu><span>YUZU SOUR · $26</span><i></i><b></b></div>
+  </div>
+
+  <!-- Perforated VIP Ticket Finale -->
+  <div id="finale">
+    <div class="vip-ticket">
+      <div class="vt-head"><span>Admit Two · VIP Lounge</span><span>Flinders Lane</span></div>
+      <h2 class="vt-title">POURED TO<br>ORDER.</h2>
+      <p class="vt-sub">Small-batch spirits distilled behind glass, cedar-smoked cocktails, and velvet booths open late.</p>
+      <div class="vt-tabs" id="finTabs">
+        <button type="button" class="vt-tab on" data-res="0">Flight · $65</button>
+        <button type="button" class="vt-tab" data-res="1">VIP Booth</button>
+        <button type="button" class="vt-tab" data-res="2">Buyout</button>
+      </div>
+      <div class="vt-price" id="finPrice">$65 pp · 3 Rare Pours</div>
+      <div class="vt-actions">
+        <a class="solid" href="#reserve" data-open-modal>Reserve Booth</a>
+        <a class="ghost" href="#replay" data-jump="0">Replay</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- House Pours Drawer -->
+<div id="drawer" aria-hidden="true">
+  <div class="dpanel">
+    <div>
+      <div class="dhead">
+        <div class="dhead-title">House Pours &amp; Spirits</div>
+        <button class="dclose" id="dClose" aria-label="Close">×</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap" id="spiritFilter">
+        <button type="button" class="vt-tab on" style="padding:6px 12px;font-size:10px" data-sp="all">All</button>
+        <button type="button" class="vt-tab" style="padding:6px 12px;font-size:10px" data-sp="whiskey">Whiskey</button>
+        <button type="button" class="vt-tab" style="padding:6px 12px;font-size:10px" data-sp="gin">Gin</button>
+        <button type="button" class="vt-tab" style="padding:6px 12px;font-size:10px" data-sp="flight">Flights</button>
+      </div>
+      <div class="course-list" id="spiritList">
+        <div class="citem" data-cat="whiskey" data-jump-close="5.0">
+          <img src="assets/still-3.jpeg" alt="Copper Pot Stills">
+          <div><small>On-Site Distillery</small><b>Small-Batch Copper Stills</b><p>Single malt &amp; botanical gin distilled behind steel-framed glass.</p></div>
+        </div>
+        <div class="citem" data-cat="whiskey" data-jump-close="6.6">
+          <img src="assets/still-4.jpeg" alt="Smoked Old Fashioned">
+          <div><small>Signature Pour · $28</small><b>Cedar-Smoked Old Fashioned</b><p>8-year single malt, charred orange oil, hand-carved ice sphere.</p></div>
+        </div>
+        <div class="citem" data-cat="gin" data-jump-close="8.1">
+          <img src="assets/still-5.jpeg" alt="Yuzu Gin Sour">
+          <div><small>Signature Pour · $26</small><b>Botanical Yuzu Gin Sour</b><p>House-distilled dry gin, Queensland yuzu, silky micro-foam.</p></div>
+        </div>
+        <div class="citem" data-cat="flight" data-jump-close="9.6">
+          <img src="assets/still-6.jpeg" alt="Tasting Flight">
+          <div><small>VIP Tasting · $65</small><b>Three-Glass Reserve Flight</b><p>Cask-strength rye, botanical gin &amp; sherry-finish single malt.</p></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="dcta" id="dBook">RESERVE VIP BOOTH</button>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="modal">
+  <div class="mbox">
+    <button class="mclose" id="mClose" aria-label="Close">×</button>
+    <h3>Reserve a Booth</h3>
+    <p>Skip the laneway door queue with a reserved velvet booth or guided distillery flight.</p>
+    <form id="resForm">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <select>
+        <option>Distillery Tasting Flight ($65 pp)</option>
+        <option>VIP Velvet Booth (Up to 6 Guests · $350 Min)</option>
+        <option>Private Lounge Buyout (Up to 60 Guests)</option>
+      </select>
+      <input type="text" placeholder="Preferred Night &amp; Time (e.g. Saturday 9:00 PM)" required>
+      <button type="submit">CONFIRM BOOKING</button>
+    </form>
+  </div>
+</div>
+
+<div id="scroller"></div>
+
+<script>
+(()=>{
+const T_END=10,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const K={
+ 0:[[0,1,1,0,0],[1.0,1,1.0,0,0],[1.5,0,1.25,0,0]],
+ 1:[[1.4,0,1.0,0,0],[2.05,1,1.04,0,0],[2.6,0,1.15,0,0]],
+ 2:[[2.5,0,1.0,0,0],[3.4,1,1.03,0,0],[4.1,0,1.15,0,0]],
+ 3:[[4.0,0,1.0,0,0],[5.0,1,1.03,0,0],[5.7,0,1.06,0,0]],
+ 4:[[5.6,0,1.0,0,0],[6.5,1,1.03,0,0],[7.2,0,1.06,0,0]],
+ 5:[[7.1,0,1.0,0,0],[8.0,1,1.03,0,0],[8.7,0,1.06,0,0]],
+ 6:[[8.6,0,1.05,0,0],[9.2,1,1.02,0,0],[10,1,1.0,0,0]]
+};
+let IMG_AR=16/9;
+const layers=[...document.querySelectorAll('.layer')];
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function sample(keys,t){
+  if(t<=keys[0][0])return keys[0].slice(1).map((v,i)=>i===0?(keys[0][0]===0?v:0):v);
+  const last=keys[keys.length-1];
+  if(t>=last[0])return last.slice(1).map((v,i)=>i===0?(last[0]>=T_END?v:0):v);
+  for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a[0]&&t<=b[0]){const e=ease((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*e);}}
+}
+const state={};
+const CLIP_FILES=['clip-0_e7985226.mp4','clip-1_b16225a0.mp4','clip-2_a1244476.mp4','clip-3_921ece44.mp4','clip-4_4bbd85dd.mp4','clip-5_627b8523.mp4'];
+const CLIP_URLS=CLIP_FILES.map(f=>new URL(`assets/${f}`,location.href).href);
+const cv=document.getElementById('flight'),cx=cv.getContext('2d');
+const SMALL=()=>Math.min(innerWidth,innerHeight)<820;
+const SPANS=[[1.0,2.05],[2.45,3.45],[3.95,4.95],[5.55,6.45],[7.05,7.95],[8.55,9.2]];
+function videoAt(t){
+  if(t<SPANS[0][0])return null;
+  for(let c=0;c<SPANS.length;c++){const [a,b]=SPANS[c];const nx=c+1<SPANS.length?SPANS[c+1][0]:9.45;
+    if(t>=a&&t<b)return {c,p:(t-a)/(b-a)};
+    if(t>=b&&t<nx)return {c,p:1};}
+  return null;
+}
+const ENC_SRC=`onmessage=async e=>{const {i,bmp,cw,ch}=e.data;const oc=new OffscreenCanvas(cw,ch),x=oc.getContext('2d');x.drawImage(bmp,0,0,cw,ch);bmp.close();postMessage({i,blob:await oc.convertToBlob({type:'image/jpeg',quality:.88})});};`;
+const WORKER_SRC=`importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+const ENC_SRC=${JSON.stringify(ENC_SRC)};
+onmessage=async e=>{const {url,cw,ch}=e.data;try{
+ const encURL=URL.createObjectURL(new Blob([ENC_SRC],{type:'text/javascript'}));const encs=Array.from({length:3},()=>new Worker(encURL));let out=0;
+ encs.forEach(w=>w.onmessage=m=>{out--;postMessage(m.data)});
+ const buf=await (await fetch(url,{mode:'cors'})).arrayBuffer();buf.fileStart=0;
+ const mp4=MP4Box.createFile();let track=null;const samples=[];
+ mp4.onReady=info=>{track=info.videoTracks[0];mp4.setExtractionOptions(track.id,null,{nbSamples:100000});mp4.start()};
+ mp4.onSamples=(id,u,s)=>{for(const x of s)samples.push(x)};mp4.appendBuffer(buf);mp4.flush();
+ const trak=mp4.getTrackById(track.id);const entry=trak.mdia.minf.stbl.stsd.entries[0];const box=entry.avcC||entry.hvcC;
+ const ds=new DataStream(undefined,0,DataStream.BIG_ENDIAN);box.write(ds);const desc=new Uint8Array(ds.buffer,8);
+ postMessage({total:samples.length});
+ let n=0;const pend=[];
+ const dec=new VideoDecoder({output:f=>{const i=n++;out++;pend.push(createImageBitmap(f).then(b=>{f.close();encs[i%3].postMessage({i,bmp:b,cw,ch},[b])}))},error:err=>postMessage({err:String(err)})});
+ dec.configure({codec:track.codec,codedWidth:track.video.width,codedHeight:track.video.height,description:desc});
+ const wait=()=>new Promise(r=>setTimeout(r,4));
+ for(const s of samples){while(out>16||dec.decodeQueueSize>6)await wait();dec.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:s.cts*1e6/s.timescale,duration:s.duration*1e6/s.timescale,data:s.data}))}
+ await dec.flush();await Promise.all(pend);while(out>0)await wait();dec.close();encs.forEach(w=>w.terminate());postMessage({done:true,n});
+}catch(err){postMessage({err:String(err)})}};`;
+const clips=CLIP_URLS.map(()=>({slots:[],avail:0,total:0,done:false}));
+function loadClip(c){return new Promise(res=>{
+  if(!('VideoDecoder' in window)){res();return}
+  const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})));const C=clips[c];
+  const cw=SMALL()?1280:1600,ch=SMALL()?720:900;
+  w.onmessage=e=>{const m=e.data;if(m.total)C.total=m.total;
+    if(m.blob){C.slots[m.i]=m.blob;while(C.slots[C.avail])C.avail++;}
+    if(m.done||m.err){C.done=true;w.terminate();res()}};
+  w.postMessage({url:CLIP_URLS[c],cw,ch});})}
+(async()=>{await Promise.all([loadClip(0),loadClip(1)]);await Promise.all([loadClip(2),loadClip(3)]);await Promise.all([loadClip(4),loadClip(5)])})();
+const bmp=new Map();let inflight=0,wantList=[];const CACHE=SMALL()?40:70;
+const keyOf=(c,i)=>c*1000+i;
+function startDecode(k){const c=Math.floor(k/1000),i=k%1000;const e={b:null};bmp.set(k,e);inflight++;
+  createImageBitmap(clips[c].slots[i]).then(b=>{inflight--;if(bmp.get(k)===e)e.b=b;else b.close();pump()},()=>{inflight--;bmp.delete(k);pump()});
+  while(bmp.size>CACHE){const o=bmp.keys().next().value,v=bmp.get(o);if(v.b&&v.b!==lastB)v.b.close();bmp.delete(o)}}
+function pump(){for(const k of wantList){if(inflight>=6)break;const c=Math.floor(k/1000),i=k%1000;if(i<clips[c].avail&&!bmp.has(k))startDecode(k)}}
+function want(list){wantList=list;for(let j=list.length-1;j>=0;j--){const e=bmp.get(list[j]);if(e){bmp.delete(list[j]);bmp.set(list[j],e)}}pump()}
+let lastB=null,drawnKey='',flightOn=false;
+function drawFlight(t,tTo){
+  const v=videoAt(t);
+  const W=innerWidth,H=innerHeight;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;drawnKey=''}
+  if(!v){cv.style.opacity='0';flightOn=false;return false}
+  const C=clips[v.c];const n=C.total||100;
+  if(!C.avail){cv.style.opacity='0';flightOn=false;return false}
+  const f=Math.min(n-1,v.p*(n-1)),i=Math.min(C.avail-1,Math.round(f));
+  const vt=videoAt(tTo)||v;const list=[];
+  const tf=vt.c===v.c?Math.round(Math.min(n-1,vt.p*(n-1))):(vt.c>v.c?n-1:0);const dir=tf>=i?1:-1;
+  for(let k=0;k<=Math.abs(tf-i)+12&&list.length<CACHE-10;k++){const q=i+dir*k;if(q>=0&&q<C.avail)list.push(keyOf(v.c,q))}
+  want(list);
+  let e=bmp.get(keyOf(v.c,i)),B=e&&e.b;
+  if(!B){for(let d=1;d<6&&!B;d++){for(const q of [i-d,i+d]){const x=bmp.get(keyOf(v.c,q));if(x&&x.b){B=x.b;break}}}}
+  if(!B)B=lastB;if(!B){cv.style.opacity='0';flightOn=false;return false}
+  const fade=t<9.2?1:Math.max(0,1-(t-9.2)/0.25);
+  cv.style.opacity=fade.toFixed(3);flightOn=fade>=1;
+  const dk=W+'x'+H;if(B===lastB&&drawnKey===dk)return flightOn;
+  const s=Math.max(W/B.width,H/B.height),dw=B.width*s,dh=B.height*s;
+  cx.drawImage(B,(W-dw)/2,(H-dh)/2,dw,dh);lastB=B;drawnKey=dk;
+  return flightOn;
+}
+function mapPoint(k,u,v){
+  const W=innerWidth,H=innerHeight,s=(flightOn&&k!=6)?{o:1,sc:1,px:0,py:0}:state[k];
+  let iw,ih; if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}
+  const x0=(W-iw)/2+u*iw, y0=(H-ih)/2+v*ih;
+  return [W/2+(x0-W/2)*s.sc+s.px*W, H/2+(y0-H/2)*s.sc+s.py*H, s.o];
+}
+
+const $=id=>document.getElementById(id);
+const hero=$('hero'),stamp=$('stamp'),stNum=$('stNum'),stTitle=$('stTitle'),stNotes=$('stNotes'),finale=$('finale');
+const dockBtns=[...document.querySelectorAll('.dock-step')];
+const tags=[...document.querySelectorAll('.tag')];
+
+const STAMPS=[
+  {t:1.4,num:'— 01 / THE LOUNGE',title:'Backlit Brass Bar',notes:['320+ Spirits','Onyx Counter','Velvet Booths']},
+  {t:2.8,num:'— 02 / MIXOLOGY',title:'Cedar-Smoked Pour',notes:['Hand-Carved Ice','House Bitters','Table-Side']},
+  {t:4.4,num:'— 03 / STILLHOUSE',title:'Copper Pot Stills',notes:['Small-Batch Rye','Dry Gin','Charred Oak']},
+  {t:6.0,num:'— 04 / SIGNATURE',title:'Smoked Old Fashioned',notes:['8Yr Single Malt','Cedar Smoke','$28']},
+  {t:7.5,num:'— 05 / SIGNATURE',title:'Botanical Yuzu Sour',notes:['House Gin','QLD Yuzu','$26']},
+  {t:9.0,num:'— 06 / VIP FLIGHT',title:'Reserve Spirit Flight',notes:['3 Rare Pours','Velvet Booth','$65']}
+];
+
+function render(t){
+  const W=innerWidth,H=innerHeight;
+  for(const L of layers){const k=L.dataset.k;let [o,sc,px,py]=sample(K[k],t);state[k]={o,sc,px,py};
+    L.style.opacity=o.toFixed(3);L.style.transform=`translate(${(px*W).toFixed(1)}px,${(py*H).toFixed(1)}px) scale(${sc.toFixed(4)})`;L.style.visibility=o>0.001?'visible':'hidden';}
+  drawFlight(t,target);
+
+  const hk=Math.min(1,Math.max(0,(t-0.75)/0.5));
+  hero.style.opacity=(1-hk).toFixed(3);
+  hero.style.filter=hk>0?`blur(${(10*hk).toFixed(2)}px)`:'none';
+  hero.style.transform=`translateY(${(-24*hk).toFixed(1)}px)`;
+  hero.style.pointerEvents=hk>.5?'none':'auto';
+
+  const stepIdx=t<1.4?0:t<2.8?1:t<4.4?2:t<6.0?3:t<7.5?4:t<9.0?5:6;
+  dockBtns.forEach((b,i)=>b.classList.toggle('on',i===stepIdx));
+
+  let st=null;for(const s of STAMPS)if(t>=s.t)st=s;
+  const showStamp=t>=1.5&&t<9.35;
+  stamp.classList.toggle('show',showStamp);
+  if(st&&showStamp){
+    stNum.textContent=st.num;stTitle.textContent=st.title;
+    stNotes.innerHTML=st.notes.map(n=>`<span>${n}</span>`).join('');
+  }
+
+  for(const g of tags){const k=g.dataset.k;const [x,y,o]=mapPoint(k,+g.dataset.u,+g.dataset.v);
+    const hw=g.offsetWidth/2+8;g.style.left=Math.min(W-hw,Math.max(hw,x)).toFixed(1)+'px';g.style.top=y.toFixed(1)+'px';g.classList.toggle('show',t>=+g.dataset.in&&t<+g.dataset.out&&(o>.4||flightOn));}
+
+  finale.classList.toggle('fin-on',t>=9.35);
+}
+
+let target=0,cur=0;
+const maxScroll=()=>document.documentElement.scrollHeight-innerHeight;
+function readScroll(){target=Math.min(T_END,Math.max(0,scrollY/(maxScroll()*0.96)*T_END))}
+addEventListener('scroll',readScroll,{passive:true});
+function sizeImgs(){const W=innerWidth,H=innerHeight;let iw,ih;if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}const st=document.getElementById('stage').style;st.setProperty('--iw',Math.ceil(iw)+'px');st.setProperty('--ih',Math.ceil(ih)+'px')}
+sizeImgs();addEventListener('resize',()=>{sizeImgs();readScroll();render(cur)});
+readScroll();cur=target;
+function loop(){cur+=(target-cur)*(RM?1:0.085);if(Math.abs(target-cur)<0.0005)cur=target;render(cur);requestAnimationFrame(loop)}
+render(cur);requestAnimationFrame(loop);
+
+function jumpTo(t){window.scrollTo({top:(t/T_END)*(maxScroll()*0.96),behavior:'smooth'})}
+document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();jumpTo(parseFloat(el.dataset.jump))}));
+
+const drawer=$('drawer'),modal=$('modal'),resForm=$('resForm'),resSelect=resForm.querySelector('select');
+const openDrawer=()=>{drawer.classList.add('open');drawer.setAttribute('aria-hidden','false')};
+const closeDrawer=()=>{drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')};
+$('openMenu').addEventListener('click',openDrawer);
+$('dClose').addEventListener('click',closeDrawer);
+drawer.addEventListener('click',e=>{if(e.target===drawer)closeDrawer()});
+document.querySelectorAll('[data-menu]').forEach(el=>el.addEventListener('click',openDrawer));
+document.querySelectorAll('[data-jump-close]').forEach(el=>el.addEventListener('click',()=>{closeDrawer();jumpTo(parseFloat(el.dataset.jumpClose))}));
+$('dBook').addEventListener('click',()=>{closeDrawer();modal.classList.add('open')});
+
+const FIN_DATA=['$65 pp · 3 Rare Pours','$350 Min · Velvet Booth','$4,800 · Private Buyout'];
+const finTabs=[...document.querySelectorAll('.vt-tab')];
+finTabs.forEach(btn=>btn.addEventListener('click',()=>{const i=+btn.dataset.res;finTabs.forEach(b=>b.classList.toggle('on',b===btn));$('finPrice').textContent=FIN_DATA[i];if(resSelect&&resSelect.options[i])resSelect.selectedIndex=i;}));
+document.querySelectorAll('[data-open-modal]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();modal.classList.add('open')}));
+$('mClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+resForm.addEventListener('submit',e=>{e.preventDefault();resForm.innerHTML='<p style="color:#e08a4b;font-weight:700;padding:12px 0">Booking request received. Our door host will confirm shortly.</p>';setTimeout(()=>modal.classList.remove('open'),1600)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();modal.classList.remove('open')}});
+
+const spBtns=[...document.querySelectorAll('#spiritFilter button')];
+const spItems=[...document.querySelectorAll('#spiritList .citem')];
+spBtns.forEach(btn=>btn.addEventListener('click',()=>{
+  const cat=btn.dataset.sp;
+  spBtns.forEach(b=>b.classList.toggle('on',b===btn));
+  spItems.forEach(el=>{el.style.display=(cat==='all'||el.dataset.cat===cat)?'grid':'none'});
+}));
+const heroImg=document.querySelector('.layer img');
+heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs()}});
+})();
+</script>
+</body>
+</html>
