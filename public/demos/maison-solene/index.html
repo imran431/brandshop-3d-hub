@@ -145,13 +145,13 @@ header.crest{position:absolute;top:calc(34*var(--u));left:calc(48*var(--u));righ
 </head>
 <body>
 <div id="stage">
-  <div class="layer" data-k="0"><img alt="Maison Solène Entrance" src="assets/still-0.webp"></div>
-  <div class="layer" data-k="1"><img alt="Candlelit Dining Room" src="assets/still-1.webp"></div>
-  <div class="layer" data-k="2"><img alt="Open Kitchen Pass" src="assets/still-2.webp"></div>
-  <div class="layer" data-k="3"><img alt="Course 01 Amuse-Bouche" src="assets/still-3.webp"></div>
-  <div class="layer" data-k="4"><img alt="Course 02 Seared Scallop" src="assets/still-4.webp"></div>
-  <div class="layer" data-k="5"><img alt="Course 03 Wagyu & Truffle" src="assets/still-5.webp"></div>
-  <div class="layer" data-k="6"><img alt="Course 04 Gold-Leaf Dessert" src="assets/still-6.webp"></div>
+  <div class="layer" data-k="0"><img alt="Maison Solène Entrance" src="assets/still-0.webp" fetchpriority="high" decoding="sync"></div>
+  <div class="layer" data-k="1"><img alt="Candlelit Dining Room" src="assets/still-1.webp" decoding="async"></div>
+  <div class="layer" data-k="2"><img alt="Open Kitchen Pass" src="assets/still-2.webp" decoding="async"></div>
+  <div class="layer" data-k="3"><img alt="Course 01 Amuse-Bouche" src="assets/still-3.webp" decoding="async"></div>
+  <div class="layer" data-k="4"><img alt="Course 02 Seared Scallop" src="assets/still-4.webp" decoding="async"></div>
+  <div class="layer" data-k="5"><img alt="Course 03 Wagyu & Truffle" src="assets/still-5.webp" decoding="async"></div>
+  <div class="layer" data-k="6"><img alt="Course 04 Gold-Leaf Dessert" src="assets/still-6.webp" decoding="async"></div>
   <canvas id="flight"></canvas>
   <div id="shade"></div>
 </div>
@@ -321,7 +321,7 @@ const ENC_SRC=`onmessage=async e=>{const {i,bmp,cw,ch}=e.data;const oc=new Offsc
 const WORKER_SRC=`importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
 const ENC_SRC=${JSON.stringify(ENC_SRC)};
 onmessage=async e=>{const {url,cw,ch}=e.data;try{
- const encURL=URL.createObjectURL(new Blob([ENC_SRC],{type:'text/javascript'}));const encs=Array.from({length:3},()=>new Worker(encURL));let out=0;
+ const encURL=URL.createObjectURL(new Blob([ENC_SRC],{type:'text/javascript'}));const encs=Array.from({length:1},()=>new Worker(encURL));let out=0;
  encs.forEach(w=>w.onmessage=m=>{out--;postMessage(m.data)});
  const buf=await (await fetch(url,{mode:'cors'})).arrayBuffer();buf.fileStart=0;
  const mp4=MP4Box.createFile();let track=null;const samples=[];
@@ -331,7 +331,7 @@ onmessage=async e=>{const {url,cw,ch}=e.data;try{
  const ds=new DataStream(undefined,0,DataStream.BIG_ENDIAN);box.write(ds);const desc=new Uint8Array(ds.buffer,8);
  postMessage({total:samples.length});
  let n=0;const pend=[];
- const dec=new VideoDecoder({output:f=>{const i=n++;out++;pend.push(createImageBitmap(f).then(b=>{f.close();encs[i%3].postMessage({i,bmp:b,cw,ch},[b])}))},error:err=>postMessage({err:String(err)})});
+ const dec=new VideoDecoder({output:f=>{const i=n++;out++;pend.push(createImageBitmap(f).then(b=>{f.close();encs[0].postMessage({i,bmp:b,cw,ch},[b])}))},error:err=>postMessage({err:String(err)})});
  dec.configure({codec:track.codec,codedWidth:track.video.width,codedHeight:track.video.height,description:desc});
  const wait=()=>new Promise(r=>setTimeout(r,4));
  for(const s of samples){while(out>16||dec.decodeQueueSize>6)await wait();dec.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:s.cts*1e6/s.timescale,duration:s.duration*1e6/s.timescale,data:s.data}))}
@@ -347,9 +347,8 @@ function loadClip(c){return new Promise(res=>{
     if(m.done||m.err){C.done=true;w.terminate();res()}};
   w.postMessage({url:CLIP_URLS[c],cw,ch});})}
 let clipsStarted=false;
-function startClips(){if(clipsStarted||!CLIP_URLS.length)return;clipsStarted=true;(async()=>{await Promise.all([loadClip(0),loadClip(1)]);await Promise.all([loadClip(2),loadClip(3)]);await Promise.all([loadClip(4),loadClip(5)])})();}
-window.addEventListener('load',()=>setTimeout(startClips,120));
-setTimeout(startClips,1800);
+function startClips(){if(clipsStarted||!CLIP_URLS.length)return;clipsStarted=true;(async()=>{for(let i=0;i<CLIP_URLS.length;i++)await loadClip(i);})();}
+if(document.readyState==='complete')setTimeout(startClips,150);else window.addEventListener('load',()=>setTimeout(startClips,150));
 const bmp=new Map();let inflight=0,wantList=[];const CACHE=SMALL()?40:70;
 const keyOf=(c,i)=>c*1000+i;
 function startDecode(k){const c=Math.floor(k/1000),i=k%1000;const e={b:null};bmp.set(k,e);inflight++;
@@ -434,7 +433,8 @@ addEventListener('scroll',readScroll,{passive:true});
 function sizeImgs(){const W=innerWidth,H=innerHeight;let iw,ih;if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}const st=document.getElementById('stage').style;st.setProperty('--iw',Math.ceil(iw)+'px');st.setProperty('--ih',Math.ceil(ih)+'px')}
 sizeImgs();addEventListener('resize',()=>{sizeImgs();readScroll();render(cur)});
 readScroll();cur=target;
-function loop(){cur+=(target-cur)*(RM?1:0.085);if(Math.abs(target-cur)<0.0005)cur=target;render(cur);requestAnimationFrame(loop)}
+let _prevRenderT=-1;
+function loop(){cur+=(target-cur)*(RM?1:0.085);if(Math.abs(target-cur)<0.0005)cur=target;if(cur!==_prevRenderT){_prevRenderT=cur;render(cur);}requestAnimationFrame(loop)}
 render(cur);requestAnimationFrame(loop);
 
 function jumpTo(t){window.scrollTo({top:(t/T_END)*(maxScroll()*0.96),behavior:'smooth'})}
