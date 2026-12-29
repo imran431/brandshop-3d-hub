@@ -256,11 +256,11 @@ nav.main{position:absolute;top:calc(36*var(--u));left:calc(64*var(--u));right:ca
 <div id="stage">
   <div class="layer" data-k="0"><img alt="Aurelia Headlands coastal tower" src="assets/still-0.webp" fetchpriority="high" decoding="sync"></div>
   <div class="layer" data-k="1"><img alt="Timber entrance canopy" src="assets/still-1.webp" decoding="async"></div>
-  <div class="layer" data-k="2"><img alt="Double-height travertine lobby" src="assets/still-2.webp" decoding="async"></div>
-  <div class="layer" data-k="3"><img alt="Level 32 oceanfront residence" src="assets/still-3.webp" decoding="async"></div>
-  <div class="layer" data-k="4"><img alt="Level 48 sunset penthouse" src="assets/still-4.webp" decoding="async"></div>
-  <div class="layer" data-k="5"><img alt="Rooftop infinity pool and dining" src="assets/still-5.webp" decoding="async"></div>
-  <div class="layer" data-k="6"><img alt="Aurelia Headlands night finale" src="assets/still-6.webp" decoding="async"></div>
+  <div class="layer" data-k="2"><img alt="Double-height travertine lobby" data-src="assets/still-2.webp" decoding="async"></div>
+  <div class="layer" data-k="3"><img alt="Level 32 oceanfront residence" data-src="assets/still-3.webp" decoding="async"></div>
+  <div class="layer" data-k="4"><img alt="Level 48 sunset penthouse" data-src="assets/still-4.webp" decoding="async"></div>
+  <div class="layer" data-k="5"><img alt="Rooftop infinity pool and dining" data-src="assets/still-5.webp" decoding="async"></div>
+  <div class="layer" data-k="6"><img alt="Aurelia Headlands night finale" data-src="assets/still-6.webp" decoding="async"></div>
   <canvas id="flight"></canvas>
   <div id="trace"></div>
   <div id="shade"></div>
@@ -701,7 +701,12 @@ const go=()=>{if(document.body.classList.contains('ready'))return;document.body.
   const seq=[['.util',0,-14],['nav.main',.05,-14],['#heroIn',.18,28],['#rail',.35,0],['#counter',.55,16],['.round',.6,16]];
   for(const [s,d,y] of seq){const el=document.querySelector(s);if(!el)continue;el.animate([{opacity:0,transform:`translateY(${y}px)`,filter:y>20?'blur(10px)':'blur(0)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1000,delay:d*1000,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});}};
 const heroImg=document.querySelector('.layer img');
-heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs();}});
+let stillsHydrated=false;
+const hydrateStills=()=>{if(stillsHydrated)return;stillsHydrated=true;document.querySelectorAll('.layer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');});};
+heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs();}hydrateStills();});
+if(heroImg.complete&&heroImg.naturalWidth)hydrateStills();
+setTimeout(hydrateStills,900);
+addEventListener('scroll',hydrateStills,{once:true,passive:true});
 Promise.race([heroImg.decode().catch(()=>{}),new Promise(r=>setTimeout(r,4500))]).then(go);
 setTimeout(go,6000);
 })();

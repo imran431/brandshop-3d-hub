@@ -135,11 +135,11 @@ aside.dock{position:fixed;left:0;top:0;bottom:0;width:calc(74*var(--u));backgrou
 <div id="stage">
   <div class="layer" data-k="0"><img alt="Vesper Speakeasy Entrance" src="assets/still-0.webp" fetchpriority="high" decoding="sync"></div>
   <div class="layer" data-k="1"><img alt="Backlit Brass Bar & Velvet Lounge" src="assets/still-1.webp" decoding="async"></div>
-  <div class="layer" data-k="2"><img alt="Mixologist Crafting Smoked Cocktail" src="assets/still-2.webp" decoding="async"></div>
-  <div class="layer" data-k="3"><img alt="Copper Distillery Pot Stills" src="assets/still-3.webp" decoding="async"></div>
-  <div class="layer" data-k="4"><img alt="Smoked Old Fashioned" src="assets/still-4.webp" decoding="async"></div>
-  <div class="layer" data-k="5"><img alt="Botanical Yuzu Gin Sour" src="assets/still-5.webp" decoding="async"></div>
-  <div class="layer" data-k="6"><img alt="VIP Booth Spirit Flight" src="assets/still-6.webp" decoding="async"></div>
+  <div class="layer" data-k="2"><img alt="Mixologist Crafting Smoked Cocktail" data-src="assets/still-2.webp" decoding="async"></div>
+  <div class="layer" data-k="3"><img alt="Copper Distillery Pot Stills" data-src="assets/still-3.webp" decoding="async"></div>
+  <div class="layer" data-k="4"><img alt="Smoked Old Fashioned" data-src="assets/still-4.webp" decoding="async"></div>
+  <div class="layer" data-k="5"><img alt="Botanical Yuzu Gin Sour" data-src="assets/still-5.webp" decoding="async"></div>
+  <div class="layer" data-k="6"><img alt="VIP Booth Spirit Flight" data-src="assets/still-6.webp" decoding="async"></div>
   <canvas id="flight"></canvas>
   <div id="shade"></div>
 </div>
@@ -454,7 +454,12 @@ spBtns.forEach(btn=>btn.addEventListener('click',()=>{
   spItems.forEach(el=>{el.style.display=(cat==='all'||el.dataset.cat===cat)?'grid':'none'});
 }));
 const heroImg=document.querySelector('.layer img');
-heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs()}});
+let stillsHydrated=false;
+const hydrateStills=()=>{if(stillsHydrated)return;stillsHydrated=true;document.querySelectorAll('.layer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');});};
+heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs()}hydrateStills();});
+if(heroImg.complete&&heroImg.naturalWidth)hydrateStills();
+setTimeout(hydrateStills,900);
+addEventListener('scroll',hydrateStills,{once:true,passive:true});
 })();
 </script>
 </body>
