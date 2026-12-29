@@ -16,7 +16,7 @@ export const TEMPLATES = [
     category: 'Real Estate & Hotels',
     status: 'live',
     liveUrl: '/demos/aurelia/index.html',
-    preview: '/previews/aurelia.jpeg',
+    preview: '/previews/aurelia.webp',
     description:
       'A 10-second scroll-driven elevator ride from dusk exterior through the timber canopy, double-height lobby, Level 32 & 48 residences, and rooftop infinity pool—complete with clickable hotspot tags and an interactive Floor Plan, Dining & Spa dossier.',
     highlights: [
@@ -34,7 +34,7 @@ export const TEMPLATES = [
     category: 'Food & Beverage',
     status: 'live',
     liveUrl: '/demos/solis/index.html',
-    preview: '/previews/solis.jpeg',
+    preview: '/previews/solis.webp',
     description:
       'Playful yet refined product launch featuring an interactive 3D mouse-tilt hero, sticky Flavor Flip scroll transitions across 5 palettes, a curved depth Arc Carousel, Bento philosophy grid, and a Quick View pack selector.',
     highlights: [
@@ -52,7 +52,7 @@ export const TEMPLATES = [
     category: 'Hospitality & Dining',
     status: 'live',
     liveUrl: '/demos/maison-solene/index.html',
-    preview: '/previews/restaurant.jpeg',
+    preview: '/previews/restaurant.webp',
     description:
       'Walk through the front doors into a candlelit five-star dining room, glide past the open pass watching chefs plate in action, and take a seat at the table—each scroll reveals a new signature course with sommelier pairings and instant table booking.',
     highlights: [
@@ -70,7 +70,7 @@ export const TEMPLATES = [
     category: 'Bars & Beverage',
     status: 'live',
     liveUrl: '/demos/vesper-bar/index.html',
-    preview: '/previews/bar.jpeg',
+    preview: '/previews/bar.webp',
     description:
       'Step down through a hidden laneway door into a backlit brass bar, watch a mixologist craft a smoked pour, explore copper pot stills, and settle into a velvet VIP booth with tasting flights.',
     highlights: [

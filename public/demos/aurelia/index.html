@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aurelia Headlands — Coastal Luxury Residences</title>
 <link rel="icon" href="data:,">
+<link rel="preload" as="image" href="assets/still-0.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
@@ -253,13 +254,13 @@ nav.main{position:absolute;top:calc(36*var(--u));left:calc(64*var(--u));right:ca
 </head>
 <body>
 <div id="stage">
-  <div class="layer" data-k="0"><img alt="Aurelia Headlands coastal tower" src="assets/still-0.jpeg"></div>
-  <div class="layer" data-k="1"><img alt="Timber entrance canopy" src="assets/still-1.jpeg"></div>
-  <div class="layer" data-k="2"><img alt="Double-height travertine lobby" src="assets/still-2.jpeg"></div>
-  <div class="layer" data-k="3"><img alt="Level 32 oceanfront residence" src="assets/still-3.jpeg"></div>
-  <div class="layer" data-k="4"><img alt="Level 48 sunset penthouse" src="assets/still-4.jpeg"></div>
-  <div class="layer" data-k="5"><img alt="Rooftop infinity pool and dining" src="assets/still-5.jpeg"></div>
-  <div class="layer" data-k="6"><img alt="Aurelia Headlands night finale" src="assets/still-6.jpeg"></div>
+  <div class="layer" data-k="0"><img alt="Aurelia Headlands coastal tower" src="assets/still-0.webp"></div>
+  <div class="layer" data-k="1"><img alt="Timber entrance canopy" src="assets/still-1.webp"></div>
+  <div class="layer" data-k="2"><img alt="Double-height travertine lobby" src="assets/still-2.webp"></div>
+  <div class="layer" data-k="3"><img alt="Level 32 oceanfront residence" src="assets/still-3.webp"></div>
+  <div class="layer" data-k="4"><img alt="Level 48 sunset penthouse" src="assets/still-4.webp"></div>
+  <div class="layer" data-k="5"><img alt="Rooftop infinity pool and dining" src="assets/still-5.webp"></div>
+  <div class="layer" data-k="6"><img alt="Aurelia Headlands night finale" src="assets/still-6.webp"></div>
   <canvas id="flight"></canvas>
   <div id="trace"></div>
   <div id="shade"></div>
@@ -366,7 +367,7 @@ nav.main{position:absolute;top:calc(36*var(--u));left:calc(64*var(--u));right:ca
         <button type="button" class="dtab" data-dtab="spa">Spa &amp; Location</button>
       </div>
       <div class="dimg-wrap">
-        <img id="dImg" src="assets/floorplan-3d.jpeg" alt="">
+        <img id="dImg" src="assets/floorplan-3d.webp" alt="">
         <span class="dbadge" id="dBadge">Level 32 · 245 m²</span>
       </div>
       <div class="dbody">
@@ -465,7 +466,10 @@ function loadClip(c){return new Promise(res=>{
     if(m.blob){C.slots[m.i]=m.blob;while(C.slots[C.avail])C.avail++;}
     if(m.done||m.err){C.done=true;if(m.err)console.warn('clip',c,m.err);w.terminate();res()}};
   w.postMessage({url:CLIP_URLS[c],cw,ch});})}
-(async()=>{if(!CLIP_URLS.length)return;await Promise.all([loadClip(0),loadClip(1)]);await Promise.all([loadClip(2),loadClip(3)]);await loadClip(4)})();
+let clipsStarted=false;
+function startClips(){if(clipsStarted||!CLIP_URLS.length)return;clipsStarted=true;(async()=>{await Promise.all([loadClip(0),loadClip(1)]);await Promise.all([loadClip(2),loadClip(3)]);await loadClip(4)})();}
+window.addEventListener('load',()=>setTimeout(startClips,120));
+setTimeout(startClips,1800);
 const bmp=new Map();let inflight=0,wantList=[];const CACHE=SMALL()?40:70;
 const keyOf=(c,i)=>c*1000+i;
 function startDecode(k){const c=Math.floor(k/1000),i=k%1000;const e={b:null};bmp.set(k,e);inflight++;
@@ -479,7 +483,7 @@ function drawFlight(t,tTo){
   const W=innerWidth,H=innerHeight;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;drawnKey=''}
   if(!v){cv.style.opacity='0';flightOn=false;return false}
   const C=clips[v.c];const n=C.total||100;
-  if(!C.avail){cv.style.opacity='0';flightOn=false;return false}
+  if(!C.avail||(!C.done&&C.avail<n*0.85)){cv.style.opacity='0';flightOn=false;return false}
   const f=Math.min(n-1,v.p*(n-1)),i=Math.min(C.avail-1,Math.round(f));
   const vt=videoAt(tTo)||v;const list=[];
   const tf=vt.c===v.c?Math.round(Math.min(n-1,vt.p*(n-1))):(vt.c>v.c?n-1:0);const dir=tf>=i?1:-1;
@@ -609,7 +613,7 @@ viewForm.addEventListener('submit',e=>{e.preventDefault();viewForm.innerHTML='<p
 // Interactive Showcase Drawer
 const DRAWER_DATA={
   floorplan:{
-    img:'assets/floorplan-3d.jpeg',
+    img:'assets/floorplan-3d.webp',
     badge:'Level 32 · 245 m²',
     sub:'Architectural Plan',
     title:'Three-Bedroom Sky Residence',
@@ -624,7 +628,7 @@ const DRAWER_DATA={
     ]
   },
   suite:{
-    img:'assets/master-suite.jpeg',
+    img:'assets/master-suite.webp',
     badge:'Hotel & Penthouse Suite',
     sub:'Interior Materiality',
     title:'Coastal Sanctuary Finishes',
@@ -639,7 +643,7 @@ const DRAWER_DATA={
     ]
   },
   dining:{
-    img:'assets/dining-restaurant.jpeg',
+    img:'assets/dining-restaurant.webp',
     badge:'Evening Seating · 17:30–23:00',
     sub:'Culinary & Bar',
     title:'Aurelia Cliffside Dining',
@@ -654,7 +658,7 @@ const DRAWER_DATA={
     ]
   },
   spa:{
-    img:'assets/spa-bathhouse.jpeg',
+    img:'assets/spa-bathhouse.webp',
     badge:'Byron Headland, NSW',
     sub:'Thermal Bathhouse & Location',
     title:'Wellness & Coastal Access',
@@ -698,8 +702,8 @@ const go=()=>{if(document.body.classList.contains('ready'))return;document.body.
   for(const [s,d,y] of seq){const el=document.querySelector(s);if(!el)continue;el.animate([{opacity:0,transform:`translateY(${y}px)`,filter:y>20?'blur(10px)':'blur(0)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1000,delay:d*1000,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});}};
 const heroImg=document.querySelector('.layer img');
 heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs();}});
-Promise.race([heroImg.decode().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]).then(go);
-setTimeout(go,4000);
+Promise.race([heroImg.decode().catch(()=>{}),new Promise(r=>setTimeout(r,4500))]).then(go);
+setTimeout(go,6000);
 })();
 </script>
 </body>
