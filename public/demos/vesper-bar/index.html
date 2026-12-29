@@ -225,19 +225,19 @@ aside.dock{position:fixed;left:0;top:0;bottom:0;width:calc(74*var(--u));backgrou
       </div>
       <div class="course-list" id="spiritList">
         <div class="citem" data-cat="whiskey" data-jump-close="5.0">
-          <img src="assets/still-3.webp" alt="Copper Pot Stills">
+          <img data-src="assets/still-3.webp" alt="Copper Pot Stills" loading="lazy" decoding="async">
           <div><small>On-Site Distillery</small><b>Small-Batch Copper Stills</b><p>Single malt &amp; botanical gin distilled behind steel-framed glass.</p></div>
         </div>
         <div class="citem" data-cat="whiskey" data-jump-close="6.6">
-          <img src="assets/still-4.webp" alt="Smoked Old Fashioned">
+          <img data-src="assets/still-4.webp" alt="Smoked Old Fashioned" loading="lazy" decoding="async">
           <div><small>Signature Pour · $28</small><b>Cedar-Smoked Old Fashioned</b><p>8-year single malt, charred orange oil, hand-carved ice sphere.</p></div>
         </div>
         <div class="citem" data-cat="gin" data-jump-close="8.1">
-          <img src="assets/still-5.webp" alt="Yuzu Gin Sour">
+          <img data-src="assets/still-5.webp" alt="Yuzu Gin Sour" loading="lazy" decoding="async">
           <div><small>Signature Pour · $26</small><b>Botanical Yuzu Gin Sour</b><p>House-distilled dry gin, Queensland yuzu, silky micro-foam.</p></div>
         </div>
         <div class="citem" data-cat="flight" data-jump-close="9.6">
-          <img src="assets/still-6.webp" alt="Tasting Flight">
+          <img data-src="assets/still-6.webp" alt="Tasting Flight" loading="lazy" decoding="async">
           <div><small>VIP Tasting · $65</small><b>Three-Glass Reserve Flight</b><p>Cask-strength rye, botanical gin &amp; sherry-finish single malt.</p></div>
         </div>
       </div>
@@ -455,7 +455,7 @@ spBtns.forEach(btn=>btn.addEventListener('click',()=>{
 }));
 const heroImg=document.querySelector('.layer img');
 let stillsHydrated=false;
-const hydrateStills=()=>{if(stillsHydrated)return;stillsHydrated=true;document.querySelectorAll('.layer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');});};
+const hydrateStills=()=>{if(stillsHydrated)return;stillsHydrated=true;document.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');});};
 heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs()}hydrateStills();});
 if(heroImg.complete&&heroImg.naturalWidth)hydrateStills();
 setTimeout(hydrateStills,900);
