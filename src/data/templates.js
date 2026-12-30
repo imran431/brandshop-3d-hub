@@ -81,6 +81,24 @@ export const TEMPLATES = [
     idealFor: 'Cocktail Bars, Craft Breweries, Distilleries',
   },
   {
+    id: 'kestrel-cove',
+    num: '05',
+    title: 'Kestrel Cove Residences',
+    subtitle: 'Mirrored Water Hero + 24 m Architectural Editorial',
+    category: 'Real Estate & Hotels',
+    status: 'live',
+    liveUrl: '/demos/kestrel-cove/index.html',
+    preview: '/previews/aurelia.webp',
+    description:
+      'Mirrored water-ripple hero transitioning into a 24-metre scroll-driven walkthrough and a light stone architectural editorial: residence tabs, macro material split, 4-panel expanding room accordion, live red-dot CAD floorplan, transparent pricing table, and viewing calendar.',
+    highlights: [
+      'SVG Water-Ripple Reflection Hero',
+      '4-Panel Expanding Room Accordion',
+      'Animated 24 m CAD Floorplan',
+    ],
+    idealFor: 'Architectural Homes, Boutique Developments, Resorts',
+  },
+  {
     id: 'kanso-clinic',
     num: '05',
     title: 'Kanso Aesthetics & Dental',
