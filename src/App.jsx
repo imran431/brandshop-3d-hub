@@ -213,7 +213,7 @@ export default function App() {
             Choose an industry template to preview
           </h2>
           <p className="text-base text-[#555] max-w-[660px] mx-auto">
-            Filter by industry below. Click any live template to test it in full-screen or mobile view, or preview upcoming concepts in our pipeline.
+            Filter by industry below. Click any live template to explore it in full-screen or mobile view.
           </p>
         </div>
 

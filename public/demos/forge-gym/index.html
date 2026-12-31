@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORGE — Athletic Performance Club · Melbourne</title>
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="assets/still-0.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0E10;
+  --panel:#15171A;
+  --ink:#ECEEF2;
+  --muted:#8C929C;
+  --amber:#E58A3C;
+  --line:rgba(236,238,242,.12);
+  --display:"Syne",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",monospace;
+  --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* Topbar */
+.topbar{position:fixed;top:18px;left:28px;right:28px;z-index:60;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:inline-flex;align-items:center;gap:10px;background:rgba(13,14,16,.84);backdrop-filter:blur(12px);border:1px solid var(--line);padding:10px 18px;border-radius:10px}
+.brand b{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.12em}
+.brand span{font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:.14em;border-left:1px solid var(--line);padding-left:10px}
+.nav{display:flex;gap:4px;background:rgba(13,14,16,.84);backdrop-filter:blur(12px);border:1px solid var(--line);padding:5px 8px;border-radius:10px}
+.nav a{font-size:12px;font-weight:600;padding:7px 14px;border-radius:7px;color:var(--muted);transition:all .2s}
+.nav a:hover{background:rgba(236,238,242,.1);color:#fff}
+.apply-btn{background:var(--amber);color:#0D0E10;padding:10px 20px;border-radius:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:filter .2s}
+.apply-btn:hover{filter:brightness(1.08)}
+
+/* Part 1: Scroll-Driven Performance Club Walkthrough */
+#walk-wrap{position:relative;height:860vh;background:#0D0E10}
+#walk-stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#0D0E10}
+.layer{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.layer img{position:absolute;left:50%;top:50%;width:var(--iw,100vw);height:var(--ih,100vh);transform:translate(-50%,-50%);display:block;max-width:none}
+#flight{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,14,16,.48) 0%,rgba(13,14,16,0) 26%,rgba(13,14,16,0) 64%,rgba(13,14,16,.72) 100%)}
+
+/* Hero */
+#hero-ov{position:absolute;left:36px;top:110px;z-index:8;max-width:660px;pointer-events:none;transition:opacity .25s}
+.hero-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;margin-bottom:12px}
+.hero-h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,6.2vw,84px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+.hero-sub{margin-top:14px;font-size:15px;line-height:1.55;color:rgba(236,238,242,.82);max-width:440px}
+
+/* Hotspot Pins */
+.pin{position:absolute;z-index:7;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.pin.show{opacity:1}
+.pin span{background:rgba(13,14,16,.86);backdrop-filter:blur(8px);border:1px solid rgba(229,138,60,.5);color:#fff;padding:6px 12px;border-radius:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;white-space:nowrap}
+.pin i{width:1px;height:26px;background:rgba(229,138,60,.8)}
+.pin b{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+
+/* Bottom Telemetry Bar */
+.hud{position:absolute;left:32px;right:32px;bottom:28px;z-index:10;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.hud-left small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--amber);margin-bottom:4px}
+.hud-left b{display:block;font-family:var(--display);font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1}
+.hud-right{display:flex;align-items:center;gap:10px}
+.zbtns{display:flex;gap:6px;background:rgba(13,14,16,.84);backdrop-filter:blur(10px);border:1px solid var(--line);padding:6px;border-radius:10px}
+.zbtn{font-family:var(--mono);font-size:11px;padding:7px 11px;border-radius:6px;color:var(--muted);transition:all .2s}
+.zbtn.on{background:var(--amber);color:#0D0E10;font-weight:600}
+.tour-btn{background:#ECEEF2;color:#0D0E10;padding:11px 18px;border-radius:10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+
+/* Part 2: Performance Editorial */
+.content{position:relative;z-index:12;background:var(--bg);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.sec{padding:92px 0;border-top:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:10px}
+.h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.2vw,54px);line-height:1.02;letter-spacing:-.02em}
+
+/* Specs Bar */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:44px 0}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.spec b{display:block;font-family:var(--display);font-size:36px;color:#fff}
+.spec span{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* Zone Explorer */
+.z-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.ztab{padding:10px 18px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);transition:all .2s}
+.ztab.on{background:var(--amber);color:#0D0E10;border-color:var(--amber)}
+.z-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;align-items:center}
+.z-img{height:400px;overflow:hidden}
+.z-img img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.z-body{padding:34px}
+.z-list{list-style:none;display:grid;gap:10px;margin-top:20px;font-family:var(--mono);font-size:12.5px;color:rgba(236,238,242,.85)}
+
+/* Membership + Apply */
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px}
+.mcard.feat{border-color:var(--amber)}
+.mcard .price{font-family:var(--display);font-size:44px;margin:12px 0 6px}
+.mcard ul{list-style:none;display:grid;gap:8px;margin:18px 0 24px;font-size:14px;color:var(--muted)}
+.mcard form,.apply-form{display:grid;gap:10px}
+.apply-box{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.apply-form input,.apply-form select{width:100%;padding:13px 15px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:#fff;font:inherit;font-size:14px}
+.apply-form button{background:var(--amber);color:#0D0E10;padding:14px;border-radius:8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ok{font-family:var(--mono);font-size:12px;color:var(--amber);min-height:18px}
+
+.foot{padding:36px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+@media(max-width:880px){
+  .nav,.zbtns{display:none}
+  .specs{grid-template-columns:1fr 1fr}
+  .z-grid,.m-grid,.apply-box{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#walk-wrap" class="brand"><b>FORGE</b><span>MELBOURNE · CBD</span></a>
+  <nav class="nav">
+    <a href="#walk-wrap">Facility Tour</a>
+    <a href="#zones">Training Zones</a>
+    <a href="#join">Membership</a>
+  </nav>
+  <a href="#join" class="apply-btn">Book Assessment</a>
+</header>
+
+<!-- PART 1: BRUTALIST-LUXURY GYM WALKTHROUGH -->
+<section id="walk-wrap">
+  <div id="walk-stage">
+    <div class="layer" data-k="0"><img alt="FORGE Concrete Facade" src="assets/still-0.webp" fetchpriority="high" decoding="sync"></div>
+    <div class="layer" data-k="1"><img alt="Blackened Steel Reception" src="assets/still-1.webp" decoding="async"></div>
+    <div class="layer" data-k="2"><img alt="Olympic Lifting Floor" data-src="assets/still-2.webp" decoding="async"></div>
+    <div class="layer" data-k="3"><img alt="40m Turf Sprint Track" data-src="assets/still-3.webp" decoding="async"></div>
+    <div class="layer" data-k="4"><img alt="Boxing & Conditioning Studio" data-src="assets/still-4.webp" decoding="async"></div>
+    <div class="layer" data-k="5"><img alt="Athletes Recovery Lounge" data-src="assets/still-5.webp" decoding="async"></div>
+    <canvas id="flight"></canvas>
+    <div class="shade"></div>
+
+    <div id="hero-ov">
+      <div class="hero-kicker">Capped 400 Members · Performance &amp; Recovery</div>
+      <h1 class="hero-h1">BUILT FOR<br>STRENGTH.<br>ENGINEERED<br>TO LAST.</h1>
+      <p class="hero-sub">Scroll to step inside Melbourne’s architectural performance club—Olympic lifting platforms, a 40 m sprint track, boxing lab, and recovery lounge.</p>
+    </div>
+
+    <div class="pin" data-k="1" data-in="0.16" data-out="0.28" style="left:50%;top:60%"><span>PROTEIN ESPRESSO BAR</span><i></i><b></b></div>
+    <div class="pin" data-k="2" data-in="0.36" data-out="0.48" style="left:48%;top:56%"><span>14 ELEIKO POWER RACKS</span><i></i><b></b></div>
+    <div class="pin" data-k="3" data-in="0.56" data-out="0.68" style="left:52%;top:58%"><span>40 M LED SPRINT TRACK</span><i></i><b></b></div>
+    <div class="pin" data-k="4" data-in="0.74" data-out="0.86" style="left:50%;top:50%"><span>HEAVY BAG COMBAT LAB</span><i></i><b></b></div>
+    <div class="pin" data-k="5" data-in="0.90" data-out="0.99" style="left:48%;top:62%"><span>COMPRESSION RECOVERY LOUNGE</span><i></i><b></b></div>
+
+    <div class="hud">
+      <div class="hud-left">
+        <small id="hudZone">ZONE 01 / 06</small>
+        <b id="hudTitle">CONCRETE ARRIVAL</b>
+      </div>
+      <div class="hud-right">
+        <div class="zbtns" id="zBtns">
+          <button type="button" class="zbtn on" data-p="0">01</button>
+          <button type="button" class="zbtn" data-p="0.20">02</button>
+          <button type="button" class="zbtn" data-p="0.40">03</button>
+          <button type="button" class="zbtn" data-p="0.60">04</button>
+          <button type="button" class="zbtn" data-p="0.80">05</button>
+          <button type="button" class="zbtn" data-p="0.96">06</button>
+        </div>
+        <button type="button" class="tour-btn" id="tourBtn">Launch 3D Tour</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2: CLUB SPECS, ZONE EXPLORER & MEMBERSHIP -->
+<main class="content">
+  <div class="wrap">
+    <div class="specs">
+      <div class="spec"><b>1,850 m²</b><span>Architectural Floorplate</span></div>
+      <div class="spec"><b>14</b><span>Calibrated Lifting Racks</span></div>
+      <div class="spec"><b>40 m</b><span>Indoor Sprint Turf</span></div>
+      <div class="spec"><b>400</b><span>Strict Member Cap</span></div>
+    </div>
+  </div>
+
+  <section class="sec" id="zones">
+    <div class="wrap">
+      <div class="kicker">Facility Breakdown</div>
+      <h2 class="h2">Four dedicated training zones.</h2>
+      <div class="z-tabs" id="zTabs">
+        <button type="button" class="ztab on" data-z="strength">Strength Floor</button>
+        <button type="button" class="ztab" data-z="turf">40m Sprint Turf</button>
+        <button type="button" class="ztab" data-z="combat">Combat Studio</button>
+        <button type="button" class="ztab" data-z="recovery">Recovery Lounge</button>
+      </div>
+      <div class="z-grid">
+        <div class="z-img"><img id="zImg" src="assets/still-2.webp" alt="FORGE Training Zone" loading="lazy"></div>
+        <div class="z-body">
+          <div class="kicker" id="zKicker">Zone 01 · Strength</div>
+          <h3 class="h2" style="font-size:32px" id="zTitle">Olympic &amp; Powerlifting Hall</h3>
+          <p style="margin-top:12px;font-size:15px;line-height:1.6;color:var(--muted)" id="zDesc">Custom walnut platforms and matte-black steel racks built for unobstructed progressive overload with zero waiting.</p>
+          <ul class="z-list" id="zList">
+            <li>• 14 Eleiko Competition Racks</li>
+            <li>• Calibrated Steel Plates (0.5 kg – 25 kg)</li>
+            <li>• Velocity-Based Bar Trackers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="join">
+    <div class="wrap">
+      <div class="kicker">Limited Intake</div>
+      <h2 class="h2">Membership &amp; Private Assessment</h2>
+      <div class="m-grid">
+        <article class="mcard">
+          <div class="kicker">Tier 01</div>
+          <h3 style="font-size:24px">Open Performance</h3>
+          <div class="price">$85 <span style="font-size:14px;color:var(--muted)">/ wk</span></div>
+          <ul>
+            <li>• Unlimited 24/7 Strength, Turf &amp; Combat floor access</li>
+            <li>• Quarterly 3D body composition &amp; strength testing</li>
+            <li>• Recovery lounge &amp; compression boots included</li>
+          </ul>
+        </article>
+        <article class="mcard feat">
+          <div class="kicker">Tier 02 · Coaching</div>
+          <h3 style="font-size:24px">Black Label + Coach</h3>
+          <div class="price">$165 <span style="font-size:14px;color:var(--muted)">/ wk</span></div>
+          <ul>
+            <li>• Everything in Open Performance</li>
+            <li>• Weekly 1-on-1 strength &amp; conditioning programming</li>
+            <li>• Dedicated private locker &amp; laundry service</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="apply-box">
+        <div>
+          <div class="kicker">Book Private Tour</div>
+          <h3 class="h2" style="font-size:32px">Step onto the floor.</h3>
+          <p style="margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)">New members begin with a 45-minute facility walkthrough and movement screen with our head performance coach.</p>
+        </div>
+        <form class="apply-form" id="applyForm">
+          <input type="text" required placeholder="Full Name">
+          <input type="email" required placeholder="Email Address">
+          <select>
+            <option>Open Performance ($85/wk)</option>
+            <option>Black Label + Coach ($165/wk)</option>
+          </select>
+          <button type="submit">Request Private Tour</button>
+          <div class="ok" id="applyOk"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <span>FORGE ATHLETIC CLUB · 88 FLINDERS LANE, MELBOURNE VIC</span>
+    <span>3D Performance Gym Template · Brand Shop Showcase</span>
+  </footer>
+</main>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const layers=[...document.querySelectorAll('.layer')];
+const cv=document.getElementById('flight'),cx=cv.getContext('2d');
+let IMG_AR=16/9;
+const SMALL=()=>Math.min(innerWidth,innerHeight)<820;
+
+const K={
+  0:[[0,1,1,0,0],[0.12,1,1.06,0,-.02],[0.24,0,1.2,0,-.06]],
+  1:[[0.12,0,1.0,0,0],[0.24,1,1.04,0,0],[0.38,1,1.12,0,0],[0.46,0,1.16,0,0]],
+  2:[[0.32,0,1.0,0,0],[0.44,1,1.04,0,0],[0.58,1,1.12,0,0],[0.66,0,1.16,0,0]],
+  3:[[0.52,0,1.0,0,0],[0.64,1,1.04,0,0],[0.78,1,1.1,0,0],[0.86,0,1.14,0,0]],
+  4:[[0.72,0,1.0,0,0],[0.84,1,1.04,0,0],[0.94,1,1.08,0,0],[0.99,0,1.12,0,0]],
+  5:[[0.88,0,1.02,0,0],[0.97,1,1.04,0,0],[1.0,1,1.0,0,0]]
+};
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function sample(keys,t){
+  if(t<=keys[0][0])return keys[0].slice(1).map((v,i)=>i===0?(keys[0][0]===0?v:0):v);
+  const last=keys[keys.length-1];
+  if(t>=last[0])return last.slice(1).map((v,i)=>i===0?(last[0]>=1?v:0):v);
+  for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a[0]&&t<=b[0]){const e=ease((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*e);}}
+}
+function sizeImgs(){
+  const W=innerWidth,H=innerHeight;let iw,ih;
+  if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}
+  const st=document.getElementById('walk-stage').style;
+  st.setProperty('--iw',Math.ceil(iw)+'px');st.setProperty('--ih',Math.ceil(ih)+'px');
+}
+sizeImgs();addEventListener('resize',sizeImgs);
+
+const CLIP_URLS=[0,1,2,3,4].map(i=>new URL(`assets/clip-${i}.mp4`,location.href).href);
+const SPANS=[[0.06,0.22],[0.24,0.42],[0.44,0.62],[0.64,0.82],[0.84,0.97]];
+function videoAt(t){
+  if(t<SPANS[0][0])return null;
+  for(let c=0;c<SPANS.length;c++){const [a,b]=SPANS[c];const nx=c+1<SPANS.length?SPANS[c+1][0]:1.02;
+    if(t>=a&&t<b)return {c,p:(t-a)/(b-a)};
+    if(t>=b&&t<nx)return {c,p:1};}
+  return null;
+}
+const ENC_SRC=`onmessage=async e=>{const {i,bmp,cw,ch}=e.data;const oc=new OffscreenCanvas(cw,ch),x=oc.getContext('2d');x.drawImage(bmp,0,0,cw,ch);bmp.close();postMessage({i,blob:await oc.convertToBlob({type:'image/jpeg',quality:.86})});};`;
+const WORKER_SRC=`importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+const ENC_SRC=${JSON.stringify(ENC_SRC)};
+onmessage=async e=>{const {url,cw,ch}=e.data;try{
+ const encURL=URL.createObjectURL(new Blob([ENC_SRC],{type:'text/javascript'}));const enc=new Worker(encURL);let out=0;
+ enc.onmessage=m=>{out--;postMessage(m.data)};
+ const buf=await (await fetch(url,{mode:'cors'})).arrayBuffer();buf.fileStart=0;
+ const mp4=MP4Box.createFile();let track=null;const samples=[];
+ mp4.onReady=info=>{track=info.videoTracks[0];mp4.setExtractionOptions(track.id,null,{nbSamples:100000});mp4.start()};
+ mp4.onSamples=(id,u,s)=>{for(const x of s)samples.push(x)};mp4.appendBuffer(buf);mp4.flush();
+ const trak=mp4.getTrackById(track.id);const entry=trak.mdia.minf.stbl.stsd.entries[0];const box=entry.avcC||entry.hvcC;
+ const ds=new DataStream(undefined,0,DataStream.BIG_ENDIAN);box.write(ds);const desc=new Uint8Array(ds.buffer,8);
+ postMessage({total:samples.length});
+ let n=0;const pend=[];
+ const dec=new VideoDecoder({output:f=>{const i=n++;out++;pend.push(createImageBitmap(f).then(b=>{f.close();enc.postMessage({i,bmp:b,cw,ch},[b])}))},error:err=>postMessage({err:String(err)})});
+ dec.configure({codec:track.codec,codedWidth:track.video.width,codedHeight:track.video.height,description:desc});
+ const wait=()=>new Promise(r=>setTimeout(r,4));
+ for(const s of samples){while(out>14||dec.decodeQueueSize>6)await wait();dec.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:s.cts*1e6/s.timescale,duration:s.duration*1e6/s.timescale,data:s.data}))}
+ await dec.flush();await Promise.all(pend);while(out>0)await wait();dec.close();enc.terminate();postMessage({done:true,n});
+}catch(err){postMessage({err:String(err)})}};`;
+const clips=CLIP_URLS.map(()=>({slots:[],avail:0,total:0,done:false}));
+function loadClip(c){return new Promise(res=>{
+  if(!('VideoDecoder' in window)){res();return}
+  const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})));const C=clips[c];
+  const cw=SMALL()?1280:1600,ch=SMALL()?720:900;
+  w.onmessage=e=>{const m=e.data;if(m.total)C.total=m.total;
+    if(m.blob){C.slots[m.i]=m.blob;while(C.slots[C.avail])C.avail++;}
+    if(m.done||m.err){C.done=true;w.terminate();res()}};
+  w.postMessage({url:CLIP_URLS[c],cw,ch});})}
+let clipsStarted=false;
+function startClips(){if(clipsStarted)return;clipsStarted=true;(async()=>{for(let i=0;i<CLIP_URLS.length;i++)await loadClip(i);})();}
+if(document.readyState==='complete')setTimeout(startClips,150);else addEventListener('load',()=>setTimeout(startClips,150));
+
+const bmp=new Map();let inflight=0,wantList=[];const CACHE=SMALL()?40:70;
+const keyOf=(c,i)=>c*1000+i;
+function startDecode(k){const c=Math.floor(k/1000),i=k%1000;const e={b:null};bmp.set(k,e);inflight++;
+  createImageBitmap(clips[c].slots[i]).then(b=>{inflight--;if(bmp.get(k)===e)e.b=b;else b.close();pump()},()=>{inflight--;bmp.delete(k);pump()});
+  while(bmp.size>CACHE){const o=bmp.keys().next().value,v=bmp.get(o);if(v.b&&v.b!==lastB)v.b.close();bmp.delete(o)}}
+function pump(){for(const k of wantList){if(inflight>=6)break;const c=Math.floor(k/1000),i=k%1000;if(i<clips[c].avail&&!bmp.has(k))startDecode(k)}}
+function want(list){wantList=list;for(let j=list.length-1;j>=0;j--){const e=bmp.get(list[j]);if(e){bmp.delete(list[j]);bmp.set(list[j],e)}}pump()}
+let lastB=null,drawnKey='',flightOn=false;
+function drawFlight(t,tTo){
+  const v=videoAt(t);
+  const W=innerWidth,H=innerHeight;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;drawnKey=''}
+  if(!v){cv.style.opacity='0';flightOn=false;return false}
+  const C=clips[v.c];const n=C.total||100;
+  if(!C.avail||(!C.done&&C.avail<n*0.85)){cv.style.opacity='0';flightOn=false;return false}
+  const f=Math.min(n-1,v.p*(n-1)),i=Math.min(C.avail-1,Math.round(f));
+  const vt=videoAt(tTo)||v;const list=[];
+  const tf=vt.c===v.c?Math.round(Math.min(n-1,vt.p*(n-1))):(vt.c>v.c?n-1:0);const dir=tf>=i?1:-1;
+  for(let k=0;k<=Math.abs(tf-i)+12&&list.length<CACHE-10;k++){const q=i+dir*k;if(q>=0&&q<C.avail)list.push(keyOf(v.c,q))}
+  want(list);
+  let e=bmp.get(keyOf(v.c,i)),B=e&&e.b;
+  if(!B){for(let d=1;d<6&&!B;d++){for(const q of [i-d,i+d]){const x=bmp.get(keyOf(v.c,q));if(x&&x.b){B=x.b;break}}}}
+  if(!B)B=lastB;if(!B){cv.style.opacity='0';flightOn=false;return false}
+  cv.style.opacity='1';flightOn=true;
+  const dk=W+'x'+H;if(B===lastB&&drawnKey===dk)return true;
+  const s=Math.max(W/B.width,H/B.height),dw=B.width*s,dh=B.height*s;
+  cx.drawImage(B,(W-dw)/2,(H-dh)/2,dw,dh);lastB=B;drawnKey=dk;
+  return true;
+}
+
+const HUD=[
+  {at:0,z:'ZONE 01 / 06',t:'CONCRETE ARRIVAL'},
+  {at:0.16,z:'ZONE 02 / 06',t:'ESPRESSO & CHECK-IN'},
+  {at:0.36,z:'ZONE 03 / 06',t:'OLYMPIC LIFTING HALL'},
+  {at:0.56,z:'ZONE 04 / 06',t:'40 M SPRINT TRACK'},
+  {at:0.74,z:'ZONE 05 / 06',t:'COMBAT & HIIT LAB'},
+  {at:0.90,z:'ZONE 06 / 06',t:'RECOVERY LOUNGE'}
+];
+const walkWrap=document.getElementById('walk-wrap'),heroOv=document.getElementById('hero-ov');
+const hudZone=document.getElementById('hudZone'),hudTitle=document.getElementById('hudTitle');
+const zBtns=[...document.querySelectorAll('#zBtns .zbtn')],pins=[...document.querySelectorAll('.pin')];
+
+let target=0,cur=0,prevT=-1;
+function readWalk(){const maxW=Math.max(1,walkWrap.offsetHeight-innerHeight);target=Math.min(1,Math.max(0,scrollY/maxW));}
+addEventListener('scroll',readWalk,{passive:true});
+readWalk();cur=target;
+
+function renderWalk(p){
+  const W=innerWidth,H=innerHeight;
+  for(const L of layers){
+    const k=L.dataset.k;const [o,sc,px,py]=sample(K[k],p);
+    L.style.opacity=o.toFixed(3);
+    L.style.transform=`translate(${(px*W).toFixed(1)}px,${(py*H).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    L.style.visibility=o>0.001?'visible':'hidden';
+  }
+  drawFlight(p,target);
+  const hop=Math.max(0,1-p/0.11);
+  heroOv.style.opacity=hop.toFixed(3);
+  heroOv.style.transform=`translateY(${(-20*(1-hop)).toFixed(1)}px)`;
+  let idx=0;for(let i=0;i<HUD.length;i++)if(p>=HUD[i].at)idx=i;
+  hudZone.textContent=HUD[idx].z;hudTitle.textContent=HUD[idx].t;
+  zBtns.forEach((b,i)=>b.classList.toggle('on',i===idx));
+  pins.forEach(pin=>pin.classList.toggle('show',p>=parseFloat(pin.dataset.in)&&p<=parseFloat(pin.dataset.out)));
+}
+function loop(){
+  cur+=(target-cur)*(RM?1:0.09);
+  if(Math.abs(target-cur)<0.0004)cur=target;
+  const vNow=videoAt(cur);
+  const clipPending=vNow&&(!clips[vNow.c].done||!flightOn||inflight>0);
+  if(cur!==prevT||clipPending){prevT=cur;renderWalk(cur);}
+  requestAnimationFrame(loop);
+}
+renderWalk(cur);requestAnimationFrame(loop);
+
+let touring=false;
+const stopTour=()=>{touring=false};
+addEventListener('wheel',stopTour,{passive:true});
+addEventListener('touchstart',stopTour,{passive:true});
+zBtns.forEach(btn=>btn.addEventListener('click',()=>{
+  stopTour();
+  const maxW=walkWrap.offsetHeight-innerHeight;
+  window.scrollTo({top:parseFloat(btn.dataset.p)*maxW,behavior:'smooth'});
+}));
+document.getElementById('tourBtn').addEventListener('click',()=>{
+  touring=true;
+  const startY=scrollY,endY=walkWrap.offsetHeight-innerHeight,dur=7500,t0=performance.now();
+  const step=now=>{
+    if(!touring)return;
+    const x=Math.min(1,(now-t0)/dur);
+    const e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+    window.scrollTo(0,startY+(endY-startY)*e);
+    if(x<1)requestAnimationFrame(step);else touring=false;
+  };
+  requestAnimationFrame(step);
+});
+
+const heroImg=document.querySelector('.layer img');
+let hydrated=false;
+const hydrate=()=>{if(hydrated)return;hydrated=true;document.querySelectorAll('.layer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');});};
+heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs();}hydrate();});
+if(heroImg.complete&&heroImg.naturalWidth)hydrate();
+setTimeout(hydrate,900);
+addEventListener('scroll',hydrate,{once:true,passive:true});
+
+// Zone Explorer
+const ZONES={
+  strength:{img:'assets/still-2.webp',k:'Zone 01 · Strength',t:'Olympic & Powerlifting Hall',d:'Custom walnut platforms and matte-black steel racks built for unobstructed progressive overload with zero waiting.',items:['• 14 Eleiko Competition Racks','• Calibrated Steel Plates (0.5 kg – 25 kg)','• Velocity-Based Bar Trackers']},
+  turf:{img:'assets/still-3.webp',k:'Zone 02 · Conditioning',t:'40 m Indoor Sprint & Sled Lane',d:'Shock-absorbing charcoal athletic turf engineered for sled drives, agility sprints, and metabolic power intervals.',items:['• 40 m Dual-Lane Timing Gates','• Weighted Prowler Sleds','• Competition Kettlebells up to 48 kg']},
+  combat:{img:'assets/still-4.webp',k:'Zone 03 · Combat',t:'Boxing & HIIT Conditioning Lab',d:'Acoustic dark-oak studio outfitted with custom leather heavy bags, heart-rate projection, and coach-led intervals.',items:['• 18 Custom Leather Heavy Bags','• Overhead Amber Spotlighting','• Small-Group Sparring & Bag Work']},
+  recovery:{img:'assets/still-5.webp',k:'Zone 04 · Recovery',t:'Athletes’ Compression & Stretch',d:'Dimly lit recovery bay designed to down-regulate your nervous system immediately after high-output sessions.',items:['• Normatec Pneumatic Compression Boots','• Guided Mobility & Breathwork Area','• Electrolyte & Protein Espresso Bar']}
+};
+const zImg=document.getElementById('zImg'),zKicker=document.getElementById('zKicker'),zTitle=document.getElementById('zTitle'),zDesc=document.getElementById('zDesc'),zList=document.getElementById('zList');
+document.querySelectorAll('#zTabs .ztab').forEach(btn=>btn.addEventListener('click',()=>{
+  const Z=ZONES[btn.dataset.z];
+  document.querySelectorAll('#zTabs .ztab').forEach(b=>b.classList.toggle('on',b===btn));
+  zImg.style.opacity='0.4';
+  setTimeout(()=>{
+    zImg.src=Z.img;zImg.style.opacity='1';
+    zKicker.textContent=Z.k;zTitle.textContent=Z.t;zDesc.textContent=Z.d;
+    zList.innerHTML=Z.items.map(i=>`<li>${i}</li>`).join('');
+  },140);
+}));
+
+document.getElementById('applyForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('applyOk').textContent='APPLICATION RECEIVED — PERFORMANCE CONCIERGE WILL CONFIRM WITHIN 2 HOURS.';
+});
+})();
+</script>
+</body>
+</html>

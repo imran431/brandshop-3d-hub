@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanso Aesthetics &amp; Dental — Paddington, Sydney</title>
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="assets/still-0.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F3EE;
+  --bg-2:#ECE6DC;
+  --ink:#1D1C1A;
+  --muted:#6D685F;
+  --sage:#6F7D69;
+  --gold:#B99D73;
+  --line:rgba(29,28,26,.12);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* Floating Header */
+.topbar{position:fixed;top:18px;left:28px;right:28px;z-index:60;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{background:rgba(246,243,238,.88);backdrop-filter:blur(12px);border:1px solid rgba(29,28,26,.1);padding:10px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(29,28,26,.08)}
+.brand b{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.08em}
+.brand span{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;border-left:1px solid var(--line);padding-left:10px}
+.nav{display:flex;align-items:center;gap:4px;background:rgba(246,243,238,.88);backdrop-filter:blur(12px);border:1px solid rgba(29,28,26,.1);padding:5px 8px;border-radius:999px;box-shadow:0 8px 24px rgba(29,28,26,.06)}
+.nav a{font-size:12px;font-weight:500;padding:7px 14px;border-radius:999px;color:#47443E;transition:all .2s}
+.nav a:hover{background:var(--ink);color:var(--bg)}
+.cta-top{background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;box-shadow:0 8px 24px rgba(29,28,26,.16);transition:transform .2s,background .2s}
+.cta-top:hover{transform:translateY(-1px);background:#33312D}
+
+/* Part 1: Scroll-Driven Clinic Sanctuary Walkthrough */
+#walk-wrap{position:relative;height:860vh;background:#EAE4DA}
+#walk-stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#EAE4DA}
+.layer{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.layer img{position:absolute;left:50%;top:50%;width:var(--iw,100vw);height:var(--ih,100vh);transform:translate(-50%,-50%);display:block;max-width:none}
+#flight{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(29,28,26,.22) 0%,rgba(29,28,26,0) 24%,rgba(29,28,26,0) 68%,rgba(29,28,26,.48) 100%)}
+
+/* Left Chapter Rail */
+.rail{position:absolute;left:28px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:14px;background:rgba(246,243,238,.82);backdrop-filter:blur(12px);border:1px solid rgba(29,28,26,.1);padding:14px 12px;border-radius:999px;box-shadow:0 10px 30px rgba(29,28,26,.08);transition:opacity .3s}
+.rail button{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:var(--muted);transition:color .2s}
+.rail button i{width:8px;height:8px;border-radius:50%;background:rgba(29,28,26,.22);transition:all .25s;display:block}
+.rail button.on{color:var(--ink)}
+.rail button.on i{background:var(--sage);box-shadow:0 0 0 4px rgba(111,125,105,.24);transform:scale(1.15)}
+.rail button span{display:none}
+.rail:hover button span{display:inline}
+
+/* Hero Overlay */
+#hero-ov{position:absolute;left:96px;bottom:42px;z-index:8;max-width:560px;color:#fff;pointer-events:none;transition:opacity .25s}
+.hero-kicker{display:inline-block;background:rgba(246,243,238,.9);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.hero-h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.2vw,72px);line-height:1.02;letter-spacing:-.02em;text-shadow:0 10px 34px rgba(0,0,0,.28)}
+.hero-h1 em{font-style:italic}
+.hero-sub{margin-top:12px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.9);max-width:440px;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+
+/* Bottom-Right Room Dossier Pill */
+.room-card{position:absolute;right:28px;bottom:32px;z-index:10;width:min(360px,calc(100vw - 56px));background:rgba(246,243,238,.92);backdrop-filter:blur(14px);border:1px solid rgba(29,28,26,.1);border-radius:18px;padding:18px 20px;box-shadow:0 16px 40px rgba(29,28,26,.14);transition:opacity .3s,transform .3s}
+.room-card small{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
+.room-card b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;margin-bottom:6px}
+.room-card p{font-size:13px;line-height:1.5;color:var(--muted)}
+.room-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.tour-btn{background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;transition:background .2s}
+.tour-btn:hover{background:#35332E}
+.scroll-ind{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* Clinical Hotspot Pins */
+.pin{position:absolute;z-index:7;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;transition:opacity .4s,transform .4s}
+.pin.show{opacity:1}
+.pin span{background:rgba(246,243,238,.92);backdrop-filter:blur(8px);border:1px solid rgba(29,28,26,.14);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.14em;white-space:nowrap;box-shadow:0 8px 20px rgba(29,28,26,.12)}
+.pin i{width:1px;height:28px;background:rgba(255,255,255,.85)}
+.pin b{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--sage);box-shadow:0 0 12px rgba(255,255,255,.9)}
+
+/* Part 2: Light Alabaster Clinical Content */
+.content{position:relative;z-index:12;background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.sec{padding:96px 0;border-top:1px solid var(--line)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.02em}
+.h2 em{font-style:italic}
+
+/* Treatment Selector */
+.treat-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;background:var(--bg-2);padding:5px;border-radius:999px}
+.tab{padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);transition:all .2s}
+.tab.on{background:var(--ink);color:var(--bg)}
+.treat-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch}
+.treat-photo{border-radius:20px;overflow:hidden;min-height:400px;background:var(--bg-2)}
+.treat-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.treat-list{display:flex;flex-direction:column;gap:12px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:border-color .2s,transform .2s}
+.tcard:hover{border-color:var(--sage);transform:translateY(-2px)}
+.tcard h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.tcard p{font-size:13.5px;color:var(--muted);line-height:1.5;max-width:420px}
+.tcard .fee{text-align:right;white-space:nowrap}
+.tcard .fee b{display:block;font-size:17px;font-weight:700}
+.tcard .fee span{font-size:11px;color:var(--muted)}
+
+/* Clinical Philosophy Bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.bcard .num{font-family:var(--serif);font-size:38px;font-weight:300;color:var(--sage);margin-bottom:10px}
+.bcard h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.bcard p{font-size:14px;line-height:1.6;color:var(--muted)}
+
+/* Booking Card */
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:42px}
+.form{display:grid;gap:12px}
+.form input,.form select{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:14px;color:var(--ink)}
+.form button{background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:999px;font-size:13px;font-weight:600;margin-top:4px;transition:background .2s}
+.form button:hover{background:#35332E}
+.ok-msg{font-size:13px;font-weight:600;color:var(--sage);min-height:18px}
+
+.foot{padding:36px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+
+[data-rev]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+[data-rev].in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .nav{display:none}
+  .rail{left:14px;padding:10px 8px}
+  #hero-ov{left:64px;right:20px;bottom:195px}
+  .treat-grid,.bento,.book-grid{grid-template-columns:1fr}
+  .book-grid{padding:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#walk-wrap" class="brand"><b>KANSO</b><span>Paddington · Sydney</span></a>
+  <nav class="nav">
+    <a href="#walk-wrap">Sanctuary</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#consult">Book</a>
+  </nav>
+  <a href="#consult" class="cta-top">Book Consultation</a>
+</header>
+
+<!-- PART 1: CALM JAPANDI CLINIC WALKTHROUGH -->
+<section id="walk-wrap">
+  <div id="walk-stage">
+    <div class="layer" data-k="0"><img alt="Kanso Clinic Street Facade" src="assets/still-0.webp" fetchpriority="high" decoding="sync"></div>
+    <div class="layer" data-k="1"><img alt="Travertine Reception Lounge" src="assets/still-1.webp" decoding="async"></div>
+    <div class="layer" data-k="2"><img alt="Sunlit Plaster Corridor" data-src="assets/still-2.webp" decoding="async"></div>
+    <div class="layer" data-k="3"><img alt="Private Treatment Suite" data-src="assets/still-3.webp" decoding="async"></div>
+    <div class="layer" data-k="4"><img alt="3D Smile & Skin Diagnostics" data-src="assets/still-4.webp" decoding="async"></div>
+    <div class="layer" data-k="5"><img alt="Post-Treatment Botanical Lounge" data-src="assets/still-5.webp" decoding="async"></div>
+    <canvas id="flight"></canvas>
+    <div class="shade"></div>
+
+    <!-- Left Chapter Rail -->
+    <nav class="rail" id="rail" aria-label="Clinic tour chapters">
+      <button type="button" class="on" data-p="0"><i></i><span>01 · Arrival</span></button>
+      <button type="button" data-p="0.20"><i></i><span>02 · Reception</span></button>
+      <button type="button" data-p="0.40"><i></i><span>03 · Corridor</span></button>
+      <button type="button" data-p="0.60"><i></i><span>04 · Suite</span></button>
+      <button type="button" data-p="0.80"><i></i><span>05 · 3D Lab</span></button>
+      <button type="button" data-p="0.96"><i></i><span>06 · Lounge</span></button>
+    </nav>
+
+    <!-- Hero Title Overlay -->
+    <div id="hero-ov">
+      <div class="hero-kicker">Cosmetic Dentistry &amp; Dermal Aesthetics</div>
+      <h1 class="hero-h1">Clinical precision,<br><em>quietly</em> delivered.</h1>
+      <p class="hero-sub">Step inside our Paddington sanctuary—designed to replace dental anxiety with warm travertine, natural light, and 3D digital care.</p>
+    </div>
+
+    <!-- Clinical Hotspot Pins -->
+    <div class="pin" data-k="1" data-in="0.16" data-out="0.28" style="left:52%;top:58%"><span>HONED TRAVERTINE CONCIERGE</span><i></i><b></b></div>
+    <div class="pin" data-k="3" data-in="0.54" data-out="0.68" style="left:48%;top:56%"><span>ANXIETY-FREE TREATMENT SUITE</span><i></i><b></b></div>
+    <div class="pin" data-k="4" data-in="0.74" data-out="0.86" style="left:52%;top:50%"><span>3D DIGITAL SMILE SCAN</span><i></i><b></b></div>
+    <div class="pin" data-k="5" data-in="0.90" data-out="0.99" style="left:44%;top:62%"><span>PRIVATE RECOVERY LOUNGE</span><i></i><b></b></div>
+
+    <!-- Room Dossier Card -->
+    <aside class="room-card" id="roomCard">
+      <small id="rcZone">01 / 06 · Street Arrival</small>
+      <b id="rcTitle">Paddington Sanctuary</b>
+      <p id="rcDesc">Honed limestone, fluted oak, and soft morning light on Oxford Street.</p>
+      <div class="room-actions">
+        <button type="button" class="tour-btn" id="tourBtn">Begin Guided Tour</button>
+        <span class="scroll-ind" id="rcPct">0%</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- PART 2: TREATMENTS, PHILOSOPHY & CONSULTATION -->
+<main class="content">
+  <section class="sec" id="treatments">
+    <div class="wrap">
+      <div class="treat-head">
+        <div>
+          <div class="kicker">Bespoke Care</div>
+          <h2 class="h2">Tailored dental &amp; <em>dermal</em> rituals.</h2>
+        </div>
+        <div class="tabs" id="treatTabs">
+          <button type="button" class="tab on" data-t="dental">Cosmetic Dentistry</button>
+          <button type="button" class="tab" data-t="dermal">Dermal Aesthetics</button>
+          <button type="button" class="tab" data-t="digital">3D Diagnostics</button>
+        </div>
+      </div>
+      <div class="treat-grid">
+        <div class="treat-photo" data-rev>
+          <img id="treatImg" src="assets/still-3.webp" alt="Kanso Treatment Suite" loading="lazy">
+        </div>
+        <div class="treat-list" id="treatList" data-rev></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="philosophy">
+    <div class="wrap">
+      <div class="kicker">The Kanso Standard</div>
+      <h2 class="h2">Calm architecture meets <em>digital</em> precision.</h2>
+      <div class="bento">
+        <article class="bcard" data-rev>
+          <div class="num">01</div>
+          <h3>Zero-Anxiety Arrival</h3>
+          <p>No clinical glare or waiting-room rush. Private sound-insulated suites with heated ergonomic chairs and botanical tea service.</p>
+        </article>
+        <article class="bcard" data-rev style="transition-delay:.08s">
+          <div class="num">02</div>
+          <h3>Same-Day 3D Smile Design</h3>
+          <p>Preview your porcelain veneers or Invisalign outcome in 3D before any tooth is touched, crafted with Swiss ceramic precision.</p>
+        </article>
+        <article class="bcard" data-rev style="transition-delay:.16s">
+          <div class="num">03</div>
+          <h3>Integrated Skin &amp; Smile</h3>
+          <p>Dentists and dermal clinicians collaborate under one roof for balanced, natural facial harmony without overdone results.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="consult">
+    <div class="wrap">
+      <div class="book-grid" data-rev>
+        <div>
+          <div class="kicker">Private Consultation</div>
+          <h2 class="h2">Reserve your <em>unhurried</em> visit.</h2>
+          <p style="margin-top:14px;font-size:15px;line-height:1.65;color:var(--muted)">45-minute comprehensive smile &amp; skin assessment including 3D intraoral scan and transparent treatment plan. Health-fund rebates available on-site.</p>
+        </div>
+        <form class="form" id="bookForm">
+          <input type="text" required placeholder="Full Name">
+          <input type="email" required placeholder="Email Address">
+          <select>
+            <option>Cosmetic Dentistry &amp; Veneers</option>
+            <option>Invisalign &amp; 3D Smile Scan</option>
+            <option>Dermal Aesthetics &amp; Skin</option>
+            <option>Gentle Hygiene &amp; Check-Up</option>
+          </select>
+          <input type="text" placeholder="Preferred Day (e.g. Thursday Morning)">
+          <button type="submit">Request Consultation</button>
+          <div class="ok-msg" id="okMsg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <span>KANSO AESTHETICS &amp; DENTAL · 214 OXFORD ST, PADDINGTON NSW</span>
+    <span>3D Healthcare Template · Brand Shop Showcase</span>
+  </footer>
+</main>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const layers=[...document.querySelectorAll('.layer')];
+const cv=document.getElementById('flight'),cx=cv.getContext('2d');
+let IMG_AR=16/9;
+const SMALL=()=>Math.min(innerWidth,innerHeight)<820;
+
+const K={
+  0:[[0,1,1,0,0],[0.12,1,1.06,0,-.02],[0.24,0,1.2,0,-.06]],
+  1:[[0.12,0,1.0,0,0],[0.24,1,1.04,0,0],[0.38,1,1.12,0,0],[0.46,0,1.16,0,0]],
+  2:[[0.32,0,1.0,0,0],[0.44,1,1.04,0,0],[0.58,1,1.12,0,0],[0.66,0,1.16,0,0]],
+  3:[[0.52,0,1.0,0,0],[0.64,1,1.04,0,0],[0.78,1,1.1,0,0],[0.86,0,1.14,0,0]],
+  4:[[0.72,0,1.0,0,0],[0.84,1,1.04,0,0],[0.94,1,1.08,0,0],[0.99,0,1.12,0,0]],
+  5:[[0.88,0,1.02,0,0],[0.97,1,1.04,0,0],[1.0,1,1.0,0,0]]
+};
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function sample(keys,t){
+  if(t<=keys[0][0])return keys[0].slice(1).map((v,i)=>i===0?(keys[0][0]===0?v:0):v);
+  const last=keys[keys.length-1];
+  if(t>=last[0])return last.slice(1).map((v,i)=>i===0?(last[0]>=1?v:0):v);
+  for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a[0]&&t<=b[0]){const e=ease((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*e);}}
+}
+function sizeImgs(){
+  const W=innerWidth,H=innerHeight;let iw,ih;
+  if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}
+  const st=document.getElementById('walk-stage').style;
+  st.setProperty('--iw',Math.ceil(iw)+'px');st.setProperty('--ih',Math.ceil(ih)+'px');
+}
+sizeImgs();addEventListener('resize',sizeImgs);
+
+const CLIP_URLS=[0,1,2,3,4].map(i=>new URL(`assets/clip-${i}.mp4`,location.href).href);
+const SPANS=[[0.06,0.22],[0.24,0.42],[0.44,0.62],[0.64,0.82],[0.84,0.97]];
+function videoAt(t){
+  if(t<SPANS[0][0])return null;
+  for(let c=0;c<SPANS.length;c++){const [a,b]=SPANS[c];const nx=c+1<SPANS.length?SPANS[c+1][0]:1.02;
+    if(t>=a&&t<b)return {c,p:(t-a)/(b-a)};
+    if(t>=b&&t<nx)return {c,p:1};}
+  return null;
+}
+const ENC_SRC=`onmessage=async e=>{const {i,bmp,cw,ch}=e.data;const oc=new OffscreenCanvas(cw,ch),x=oc.getContext('2d');x.drawImage(bmp,0,0,cw,ch);bmp.close();postMessage({i,blob:await oc.convertToBlob({type:'image/jpeg',quality:.86})});};`;
+const WORKER_SRC=`importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+const ENC_SRC=${JSON.stringify(ENC_SRC)};
+onmessage=async e=>{const {url,cw,ch}=e.data;try{
+ const encURL=URL.createObjectURL(new Blob([ENC_SRC],{type:'text/javascript'}));const enc=new Worker(encURL);let out=0;
+ enc.onmessage=m=>{out--;postMessage(m.data)};
+ const buf=await (await fetch(url,{mode:'cors'})).arrayBuffer();buf.fileStart=0;
+ const mp4=MP4Box.createFile();let track=null;const samples=[];
+ mp4.onReady=info=>{track=info.videoTracks[0];mp4.setExtractionOptions(track.id,null,{nbSamples:100000});mp4.start()};
+ mp4.onSamples=(id,u,s)=>{for(const x of s)samples.push(x)};mp4.appendBuffer(buf);mp4.flush();
+ const trak=mp4.getTrackById(track.id);const entry=trak.mdia.minf.stbl.stsd.entries[0];const box=entry.avcC||entry.hvcC;
+ const ds=new DataStream(undefined,0,DataStream.BIG_ENDIAN);box.write(ds);const desc=new Uint8Array(ds.buffer,8);
+ postMessage({total:samples.length});
+ let n=0;const pend=[];
+ const dec=new VideoDecoder({output:f=>{const i=n++;out++;pend.push(createImageBitmap(f).then(b=>{f.close();enc.postMessage({i,bmp:b,cw,ch},[b])}))},error:err=>postMessage({err:String(err)})});
+ dec.configure({codec:track.codec,codedWidth:track.video.width,codedHeight:track.video.height,description:desc});
+ const wait=()=>new Promise(r=>setTimeout(r,4));
+ for(const s of samples){while(out>14||dec.decodeQueueSize>6)await wait();dec.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:s.cts*1e6/s.timescale,duration:s.duration*1e6/s.timescale,data:s.data}))}
+ await dec.flush();await Promise.all(pend);while(out>0)await wait();dec.close();enc.terminate();postMessage({done:true,n});
+}catch(err){postMessage({err:String(err)})}};`;
+const clips=CLIP_URLS.map(()=>({slots:[],avail:0,total:0,done:false}));
+function loadClip(c){return new Promise(res=>{
+  if(!('VideoDecoder' in window)){res();return}
+  const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})));const C=clips[c];
+  const cw=SMALL()?1280:1600,ch=SMALL()?720:900;
+  w.onmessage=e=>{const m=e.data;if(m.total)C.total=m.total;
+    if(m.blob){C.slots[m.i]=m.blob;while(C.slots[C.avail])C.avail++;}
+    if(m.done||m.err){C.done=true;w.terminate();res()}};
+  w.postMessage({url:CLIP_URLS[c],cw,ch});})}
+let clipsStarted=false;
+function startClips(){if(clipsStarted)return;clipsStarted=true;(async()=>{for(let i=0;i<CLIP_URLS.length;i++)await loadClip(i);})();}
+if(document.readyState==='complete')setTimeout(startClips,150);else addEventListener('load',()=>setTimeout(startClips,150));
+
+const bmp=new Map();let inflight=0,wantList=[];const CACHE=SMALL()?40:70;
+const keyOf=(c,i)=>c*1000+i;
+function startDecode(k){const c=Math.floor(k/1000),i=k%1000;const e={b:null};bmp.set(k,e);inflight++;
+  createImageBitmap(clips[c].slots[i]).then(b=>{inflight--;if(bmp.get(k)===e)e.b=b;else b.close();pump()},()=>{inflight--;bmp.delete(k);pump()});
+  while(bmp.size>CACHE){const o=bmp.keys().next().value,v=bmp.get(o);if(v.b&&v.b!==lastB)v.b.close();bmp.delete(o)}}
+function pump(){for(const k of wantList){if(inflight>=6)break;const c=Math.floor(k/1000),i=k%1000;if(i<clips[c].avail&&!bmp.has(k))startDecode(k)}}
+function want(list){wantList=list;for(let j=list.length-1;j>=0;j--){const e=bmp.get(list[j]);if(e){bmp.delete(list[j]);bmp.set(list[j],e)}}pump()}
+let lastB=null,drawnKey='',flightOn=false;
+function drawFlight(t,tTo){
+  const v=videoAt(t);
+  const W=innerWidth,H=innerHeight;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;drawnKey=''}
+  if(!v){cv.style.opacity='0';flightOn=false;return false}
+  const C=clips[v.c];const n=C.total||100;
+  if(!C.avail||(!C.done&&C.avail<n*0.85)){cv.style.opacity='0';flightOn=false;return false}
+  const f=Math.min(n-1,v.p*(n-1)),i=Math.min(C.avail-1,Math.round(f));
+  const vt=videoAt(tTo)||v;const list=[];
+  const tf=vt.c===v.c?Math.round(Math.min(n-1,vt.p*(n-1))):(vt.c>v.c?n-1:0);const dir=tf>=i?1:-1;
+  for(let k=0;k<=Math.abs(tf-i)+12&&list.length<CACHE-10;k++){const q=i+dir*k;if(q>=0&&q<C.avail)list.push(keyOf(v.c,q))}
+  want(list);
+  let e=bmp.get(keyOf(v.c,i)),B=e&&e.b;
+  if(!B){for(let d=1;d<6&&!B;d++){for(const q of [i-d,i+d]){const x=bmp.get(keyOf(v.c,q));if(x&&x.b){B=x.b;break}}}}
+  if(!B)B=lastB;if(!B){cv.style.opacity='0';flightOn=false;return false}
+  cv.style.opacity='1';flightOn=true;
+  const dk=W+'x'+H;if(B===lastB&&drawnKey===dk)return true;
+  const s=Math.max(W/B.width,H/B.height),dw=B.width*s,dh=B.height*s;
+  cx.drawImage(B,(W-dw)/2,(H-dh)/2,dw,dh);lastB=B;drawnKey=dk;
+  return true;
+}
+
+const ROOMS=[
+  {at:0,z:'01 / 06 · Street Arrival',t:'Paddington Sanctuary',d:'Honed limestone, fluted oak, and soft morning light on Oxford Street.'},
+  {at:0.16,z:'02 / 06 · Reception',t:'Travertine Concierge',d:'Warm stone check-in with hospital-grade HEPA air & herbal tea.'},
+  {at:0.36,z:'03 / 06 · Corridor',t:'Sunlit Plaster Walk',d:'Acoustic lime-plaster hallway leading to private treatment suites.'},
+  {at:0.54,z:'04 / 06 · Suite',t:'Private Clinical Suite',d:'Ergonomic cream leather chair overlooking a tranquil bamboo courtyard.'},
+  {at:0.74,z:'05 / 06 · 3D Lab',t:'Digital Smile Studio',d:'Live 3D intraoral scanning and custom Swiss ceramic veneers.'},
+  {at:0.90,z:'06 / 06 · Recovery',t:'Botanical Lounge',d:'Unhurried post-treatment relaxation in golden afternoon light.'}
+];
+const walkWrap=document.getElementById('walk-wrap'),heroOv=document.getElementById('hero-ov');
+const rcZone=document.getElementById('rcZone'),rcTitle=document.getElementById('rcTitle'),rcDesc=document.getElementById('rcDesc'),rcPct=document.getElementById('rcPct');
+const railBtns=[...document.querySelectorAll('#rail button')],pins=[...document.querySelectorAll('.pin')];
+
+let target=0,cur=0,prevT=-1;
+function readWalk(){
+  const maxW=Math.max(1,walkWrap.offsetHeight-innerHeight);
+  target=Math.min(1,Math.max(0,scrollY/maxW));
+}
+addEventListener('scroll',readWalk,{passive:true});
+readWalk();cur=target;
+
+function renderWalk(p){
+  const W=innerWidth,H=innerHeight;
+  for(const L of layers){
+    const k=L.dataset.k;const [o,sc,px,py]=sample(K[k],p);
+    L.style.opacity=o.toFixed(3);
+    L.style.transform=`translate(${(px*W).toFixed(1)}px,${(py*H).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    L.style.visibility=o>0.001?'visible':'hidden';
+  }
+  drawFlight(p,target);
+  const hop=Math.max(0,1-p/0.11);
+  heroOv.style.opacity=hop.toFixed(3);
+  heroOv.style.transform=`translateY(${(-20*(1-hop)).toFixed(1)}px)`;
+  let idx=0;for(let i=0;i<ROOMS.length;i++)if(p>=ROOMS[i].at)idx=i;
+  const rm=ROOMS[idx];
+  rcZone.textContent=rm.z;rcTitle.textContent=rm.t;rcDesc.textContent=rm.d;
+  rcPct.textContent=Math.round(p*100)+'%';
+  railBtns.forEach((b,i)=>b.classList.toggle('on',i===idx));
+  pins.forEach(pin=>{
+    const on=p>=parseFloat(pin.dataset.in)&&p<=parseFloat(pin.dataset.out);
+    pin.classList.toggle('show',on);
+  });
+}
+function loop(){
+  cur+=(target-cur)*(RM?1:0.09);
+  if(Math.abs(target-cur)<0.0004)cur=target;
+  const vNow=videoAt(cur);
+  const clipPending=vNow&&(!clips[vNow.c].done||!flightOn||inflight>0);
+  if(cur!==prevT||clipPending){prevT=cur;renderWalk(cur);}
+  requestAnimationFrame(loop);
+}
+renderWalk(cur);requestAnimationFrame(loop);
+
+// Rail jump + Guided Tour
+let touring=false;
+const stopTour=()=>{touring=false};
+addEventListener('wheel',stopTour,{passive:true});
+addEventListener('touchstart',stopTour,{passive:true});
+railBtns.forEach(btn=>btn.addEventListener('click',()=>{
+  stopTour();
+  const maxW=walkWrap.offsetHeight-innerHeight;
+  window.scrollTo({top:parseFloat(btn.dataset.p)*maxW,behavior:'smooth'});
+}));
+document.getElementById('tourBtn').addEventListener('click',()=>{
+  touring=true;
+  const startY=scrollY,endY=walkWrap.offsetHeight-innerHeight,dur=7500,t0=performance.now();
+  const step=now=>{
+    if(!touring)return;
+    const x=Math.min(1,(now-t0)/dur);
+    const e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+    window.scrollTo(0,startY+(endY-startY)*e);
+    if(x<1)requestAnimationFrame(step);else touring=false;
+  };
+  requestAnimationFrame(step);
+});
+
+// Hydrate deferred stills after hero loads
+const heroImg=document.querySelector('.layer img');
+let hydrated=false;
+const hydrate=()=>{if(hydrated)return;hydrated=true;document.querySelectorAll('.layer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');});};
+heroImg.addEventListener('load',()=>{if(heroImg.naturalWidth&&heroImg.naturalHeight){IMG_AR=heroImg.naturalWidth/heroImg.naturalHeight;sizeImgs();}hydrate();});
+if(heroImg.complete&&heroImg.naturalWidth)hydrate();
+setTimeout(hydrate,900);
+addEventListener('scroll',hydrate,{once:true,passive:true});
+
+// Interactive Treatment Selector
+const TREATS={
+  dental:{img:'assets/still-3.webp',items:[
+    {n:'Hand-Layered Porcelain Veneers',d:'Ultra-thin feldspathic porcelain crafted for natural translucency.',f:'$1,850',u:'per tooth'},
+    {n:'Invisalign® Clear Aligners',d:'Digital 3D orthodontic alignment with remote progress check-ins.',f:'From $5,800',u:'full arch'},
+    {n:'Swiss Airflow® Guided Hygiene',d:'Warm-water biofilm therapy for sensitive gums and bright enamel.',f:'$260',u:'45 min'}
+  ]},
+  dermal:{img:'assets/still-5.webp',items:[
+    {n:'Biostimulator Collagen Therapy',d:'Restores subtle mid-face volume and skin elasticity without stiffness.',f:'From $950',u:'per session'},
+    {n:'Medical Laser & Pigment Renewal',d:'Targeted broadband light for sun damage, redness, and tone.',f:'$490',u:'full face'},
+    {n:'Lymphatic & Barrier Facial',d:'Calm post-procedure recovery ritual with LED phototherapy.',f:'$290',u:'60 min'}
+  ]},
+  digital:{img:'assets/still-4.webp',items:[
+    {n:'3D Digital Smile Trial',d:'Intraoral optical scan + wearable mock-up before any treatment.',f:'$350',u:'credited to care'},
+    {n:'Low-Dose 3D CBCT Imaging',d:'Sub-millimetre bone & airway diagnostics for implant planning.',f:'$240',u:'Medicare eligible'},
+    {n:'VISIA® Dermal Depth Analysis',d:'Multi-spectral skin mapping to track collagen & pigment over time.',f:'$180',u:'30 min'}
+  ]}
+};
+const treatImg=document.getElementById('treatImg'),treatList=document.getElementById('treatList');
+function showTreat(k){
+  const T=TREATS[k];
+  treatImg.style.opacity='0.4';
+  setTimeout(()=>{treatImg.src=T.img;treatImg.style.opacity='1';},140);
+  treatList.innerHTML=T.items.map(it=>`<div class="tcard"><div><h3>${it.n}</h3><p>${it.d}</p></div><div class="fee"><b>${it.f}</b><span>${it.u}</span></div></div>`).join('');
+}
+showTreat('dental');
+document.querySelectorAll('#treatTabs .tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('#treatTabs .tab').forEach(b=>b.classList.toggle('on',b===btn));
+  showTreat(btn.dataset.t);
+}));
+
+// Scroll reveal & Booking form
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}}),{threshold:0.15});
+document.querySelectorAll('[data-rev]').forEach(el=>obs.observe(el));
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('okMsg').textContent='Consultation request received. Our Paddington concierge will confirm shortly.';
+});
+})();
+</script>
+</body>
+</html>
