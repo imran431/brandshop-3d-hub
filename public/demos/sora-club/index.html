@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SORA — Boutique Pilates &amp; Recovery Club · Bondi</title>
+<title>SORA — Boutique Pilates and Recovery Club · Bondi</title>
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="assets/still-0.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
   --sans:"DM Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--sand);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html{background:var(--sand);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden;background:var(--sand)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .topbar{position:fixed;top:18px;left:28px;right:28px;z-index:60;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 .topbar>*{pointer-events:auto}
 .brand{background:rgba(244,239,234,.9);backdrop-filter:blur(12px);border:1px solid rgba(35,28,24,.1);padding:10px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(35,28,24,.08)}
-.brand b{font-weight:700;font-size:15px;letter-spacing:.18em}
+.brand b{font-weight:700;font-size:15px;letter-spacing:.08em}
 .brand span{font-size:11px;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
 .nav{display:flex;gap:4px;background:rgba(244,239,234,.9);backdrop-filter:blur(12px);border:1px solid rgba(35,28,24,.1);padding:5px 8px;border-radius:999px}
 .nav a{font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;color:#574E47;transition:all .2s}
@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Hero Overlay */
 #hero-ov{position:absolute;left:36px;right:36px;top:96px;z-index:8;color:#fff;pointer-events:none;transition:opacity .25s}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(244,239,234,.92);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(244,239,234,.92);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.02em;margin-bottom:14px}
 .hero-tag i{width:6px;height:6px;border-radius:50%;background:var(--clay);display:block}
 .hero-h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.98;letter-spacing:-.02em;max-width:720px;text-shadow:0 12px 36px rgba(0,0,0,.3)}
 .hero-h1 em{font-style:italic}
@@ -58,14 +58,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* Hotspot Pins */
 .pin{position:absolute;z-index:7;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;transition:opacity .4s}
 .pin.show{opacity:1}
-.pin span{background:rgba(244,239,234,.94);backdrop-filter:blur(8px);border:1px solid rgba(35,28,24,.14);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.14em;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.pin span{background:rgba(244,239,234,.94);backdrop-filter:blur(8px);border:1px solid rgba(35,28,24,.14);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .pin i{width:1px;height:26px;background:rgba(255,255,255,.85)}
 .pin b{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--clay)}
 
 /* Bottom Horizontal Zone Dock */
 .dock{position:absolute;left:28px;right:28px;bottom:24px;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:rgba(244,239,234,.92);backdrop-filter:blur(14px);border:1px solid rgba(35,28,24,.1);border-radius:20px;padding:12px 16px;box-shadow:0 16px 40px rgba(35,28,24,.18)}
 .dock-info{display:flex;align-items:center;gap:14px}
-.temp-pill{background:var(--ink);color:var(--sand);padding:7px 13px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.temp-pill{background:var(--ink);color:var(--sand);padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .dock-info b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;line-height:1}
 .dock-info small{font-size:12px;color:var(--muted)}
 .dock-steps{display:flex;flex-wrap:wrap;gap:6px}
@@ -78,7 +78,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .content{position:relative;z-index:12;background:var(--sand)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 .sec{padding:92px 0;border-top:1px solid var(--line)}
-.kicker{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--clay);margin-bottom:10px}
 .h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.5vw,58px);line-height:1.05;letter-spacing:-.02em}
 .h2 em{font-style:italic}
 
@@ -150,32 +150,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="shade"></div>
 
     <div id="hero-ov">
-      <div class="hero-tag"><i></i>Reformer Pilates · Infrared · Cold Plunge</div>
+      <div class="hero-tag"><i></i>Reformer Pilates, Infrared and Cold Plunge · 4.9 ★ (410+ Reviews)</div>
       <h1 class="hero-h1">Move with warmth,<br><em>recover</em> in stillness.</h1>
-      <p class="hero-sub">A Bondi Beach movement &amp; contrast-therapy club built around walnut reformers, 68°C cedar saunas, and 6°C basalt plunges.</p>
+      <p class="hero-sub">A Bondi Beach movement and contrast-therapy club built around walnut reformers, 68°C cedar saunas, and 6°C basalt plunges.</p>
     </div>
 
-    <div class="pin" data-k="1" data-in="0.16" data-out="0.28" style="left:50%;top:62%"><span>CEREMONIAL MATCHA &amp; TONIC BAR</span><i></i><b></b></div>
-    <div class="pin" data-k="2" data-in="0.36" data-out="0.48" style="left:48%;top:58%"><span>8 WALNUT REFORMER BEDS</span><i></i><b></b></div>
-    <div class="pin" data-k="3" data-in="0.56" data-out="0.68" style="left:52%;top:52%"><span>68°C FULL-SPECTRUM INFRARED</span><i></i><b></b></div>
-    <div class="pin" data-k="4" data-in="0.74" data-out="0.86" style="left:50%;top:62%"><span>6°C BASALT COLD PLUNGE</span><i></i><b></b></div>
-    <div class="pin" data-k="5" data-in="0.90" data-out="0.99" style="left:48%;top:58%"><span>OUTDOOR RECOVERY COURTYARD</span><i></i><b></b></div>
+    <div class="pin" data-k="1" data-in="0.16" data-out="0.28" style="left:50%;top:62%"><span>Ceremonial Matcha and Tonic Bar</span><i></i><b></b></div>
+    <div class="pin" data-k="2" data-in="0.36" data-out="0.48" style="left:48%;top:58%"><span>8 Walnut Reformer Beds</span><i></i><b></b></div>
+    <div class="pin" data-k="3" data-in="0.56" data-out="0.68" style="left:52%;top:52%"><span>68°C Full-Spectrum Infrared</span><i></i><b></b></div>
+    <div class="pin" data-k="4" data-in="0.74" data-out="0.86" style="left:50%;top:62%"><span>6°C Basalt Cold Plunge</span><i></i><b></b></div>
+    <div class="pin" data-k="5" data-in="0.90" data-out="0.99" style="left:48%;top:58%"><span>Outdoor Recovery Courtyard</span><i></i><b></b></div>
 
     <div class="dock">
       <div class="dock-info">
         <span class="temp-pill" id="tempPill">21°C · Arrival</span>
         <div>
           <b id="dockTitle">Bondi Limewash Entry</b>
-          <small id="dockSub">Scroll to walk through the studio &amp; bathhouse</small>
+          <small id="dockSub">Scroll to walk through the studio and bathhouse</small>
         </div>
       </div>
       <div class="dock-steps" id="dockSteps">
-        <button type="button" class="dstep on" data-p="0">01 Entry</button>
-        <button type="button" class="dstep" data-p="0.20">02 Matcha</button>
-        <button type="button" class="dstep" data-p="0.40">03 Reformer</button>
-        <button type="button" class="dstep" data-p="0.60">04 Sauna</button>
-        <button type="button" class="dstep" data-p="0.80">05 Plunge</button>
-        <button type="button" class="dstep" data-p="0.96">06 Courtyard</button>
+        <button type="button" class="dstep on" data-p="0">Entry</button>
+        <button type="button" class="dstep" data-p="0.20">Matcha</button>
+        <button type="button" class="dstep" data-p="0.40">Reformer</button>
+        <button type="button" class="dstep" data-p="0.60">Sauna</button>
+        <button type="button" class="dstep" data-p="0.80">Plunge</button>
+        <button type="button" class="dstep" data-p="0.96">Courtyard</button>
       </div>
       <button type="button" class="tour-btn" id="tourBtn">Play Club Tour</button>
     </div>
@@ -196,7 +196,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="ritual-card">
         <div class="ritual-img"><img id="ritualImg" src="assets/still-2.webp" alt="SORA Studio" loading="lazy"></div>
         <div class="ritual-body">
-          <div class="kicker" id="ritKicker">01 · Movement</div>
+          <div class="kicker" id="ritKicker">Movement</div>
           <h3 class="h2" style="font-size:34px" id="ritTitle">Dynamic Walnut Reformer</h3>
           <p style="margin-top:12px;font-size:15px;line-height:1.65;color:var(--muted)" id="ritDesc">Intimate 8-bed classes focused on slow eccentric control, posture alignment, and breath-led core endurance under sunlit coastal windows.</p>
           <div class="ritual-stats">
@@ -223,21 +223,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
       <div class="tt-list" id="ttList">
         <div class="tt-row" data-cat="reformer"><span class="time">06:30 AM</span><div><b>Signature Reformer Sculpt</b><div style="font-size:12px;color:var(--muted)">Instructor: Maya Lin · Sunlit Studio</div></div><span class="spots">2 beds left</span><button type="button" class="res-btn">Reserve</button></div>
-        <div class="tt-row" data-cat="recovery"><span class="time">07:45 AM</span><div><b>Guided Fire &amp; Ice Contrast (68°C / 6°C)</b><div style="font-size:12px;color:var(--muted)">Coach: Liam Vance · Bathhouse</div></div><span class="spots">4 spots left</span><button type="button" class="res-btn">Reserve</button></div>
-        <div class="tt-row" data-cat="reformer"><span class="time">09:30 AM</span><div><b>Slow Burn Reformer &amp; Stretch</b><div style="font-size:12px;color:var(--muted)">Instructor: Chloe Hart · Sunlit Studio</div></div><span class="spots">3 beds left</span><button type="button" class="res-btn">Reserve</button></div>
-        <div class="tt-row" data-cat="recovery"><span class="time">05:30 PM</span><div><b>Evening Infrared &amp; Cold Plunge Reset</b><div style="font-size:12px;color:var(--muted)">Self-Guided · Includes Matcha Elixir</div></div><span class="spots">Open Access</span><button type="button" class="res-btn">Reserve</button></div>
+        <div class="tt-row" data-cat="recovery"><span class="time">07:45 AM</span><div><b>Guided Fire and Ice Contrast (68°C / 6°C)</b><div style="font-size:12px;color:var(--muted)">Coach: Liam Vance · Bathhouse</div></div><span class="spots">4 spots left</span><button type="button" class="res-btn">Reserve</button></div>
+        <div class="tt-row" data-cat="reformer"><span class="time">09:30 AM</span><div><b>Slow Burn Reformer and Stretch</b><div style="font-size:12px;color:var(--muted)">Instructor: Chloe Hart · Sunlit Studio</div></div><span class="spots">3 beds left</span><button type="button" class="res-btn">Reserve</button></div>
+        <div class="tt-row" data-cat="recovery"><span class="time">05:30 PM</span><div><b>Evening Infrared and Cold Plunge Reset</b><div style="font-size:12px;color:var(--muted)">Self-Guided · Includes Matcha Elixir</div></div><span class="spots">Open Access</span><button type="button" class="res-btn">Reserve</button></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="memberships">
     <div class="wrap">
-      <div class="kicker">Founding Memberships</div>
+      <div class="kicker">Founding Memberships · 12 Intro Spots Left This Week</div>
       <h2 class="h2">Choose your weekly <em>ritual</em>.</h2>
+      <p style="margin-top:10px;font-size:15px;color:var(--muted)">Every membership starts with a <strong>$29 7-Day Unlimited Trial</strong> and a 100% money-back guarantee—no lock-in contracts.</p>
       <div class="plans">
         <article class="plan">
           <div>
-            <small style="text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700">Movement</small>
+            <small style="color:var(--muted);font-weight:700;font-size:13px">Movement</small>
             <div class="price">$69<span style="font-size:15px"> / wk</span></div>
             <p style="font-size:13px;color:var(--muted)">For regular Reformer Pilates practice.</p>
             <ul>
@@ -246,33 +247,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <li>✓ Courtyard herbal tea access</li>
             </ul>
           </div>
-          <button type="button" class="plan-btn" data-plan="Movement ($69/wk)">Start 7-Day Trial</button>
+          <button type="button" class="plan-btn" data-plan="Movement ($69/wk)">Claim $29 7-Day Trial</button>
         </article>
         <article class="plan feat">
           <div>
-            <small style="text-transform:uppercase;letter-spacing:.14em;color:var(--clay);font-weight:700">Most Popular · All-Access</small>
+            <small style="color:var(--clay);font-weight:700;font-size:13px">Most Popular · All-Access</small>
             <div class="price">$98<span style="font-size:15px"> / wk</span></div>
-            <p style="font-size:13px;opacity:.76">Unlimited Reformer + daily Contrast Bathhouse.</p>
+            <p style="font-size:13px;opacity:.76">Unlimited Reformer and daily Contrast Bathhouse.</p>
             <ul>
               <li>✓ Unlimited Reformer Pilates classes</li>
-              <li>✓ Daily Infrared Sauna &amp; 6°C Cold Plunge</li>
+              <li>✓ Daily Infrared Sauna and 6°C Cold Plunge</li>
               <li>✓ 2 guest passes per month</li>
             </ul>
           </div>
-          <button type="button" class="plan-btn" data-plan="All-Access ($98/wk)">Start 7-Day Trial</button>
+          <button type="button" class="plan-btn" data-plan="All-Access ($98/wk)">Claim $29 7-Day Trial</button>
         </article>
         <article class="plan">
           <div>
-            <small style="text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700">Recovery Only</small>
+            <small style="color:var(--muted);font-weight:700;font-size:13px">Recovery Only</small>
             <div class="price">$55<span style="font-size:15px"> / wk</span></div>
-            <p style="font-size:13px;color:var(--muted)">Unlimited Sauna, Cold Plunge &amp; Courtyard.</p>
+            <p style="font-size:13px;color:var(--muted)">Unlimited Sauna, Cold Plunge and Courtyard.</p>
             <ul>
               <li>✓ Unlimited 45-min contrast sessions</li>
-              <li>✓ Private linen towel &amp; robe service</li>
-              <li>✓ 10% off Matcha &amp; Tonic bar</li>
+              <li>✓ Private linen towel and robe service</li>
+              <li>✓ 10% off Matcha and Tonic bar</li>
             </ul>
           </div>
-          <button type="button" class="plan-btn" data-plan="Recovery Only ($55/wk)">Start 7-Day Trial</button>
+          <button type="button" class="plan-btn" data-plan="Recovery Only ($55/wk)">Claim $29 7-Day Trial</button>
         </article>
       </div>
       <div class="plan-msg" id="planMsg"></div>
@@ -280,8 +281,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </section>
 
   <footer class="wrap foot">
-    <span>SORA MOVEMENT &amp; RECOVERY · 42 HALL ST, BONDI BEACH NSW</span>
-    <span>3D Fitness &amp; Wellness Template · Brand Shop Showcase</span>
+    <span>SORA MOVEMENT AND RECOVERY · 42 HALL ST, BONDI BEACH NSW</span>
+    <span>4.9 ★ Rated Bondi Studio · Brand Shop Showcase</span>
   </footer>
 </main>
 
@@ -388,12 +389,12 @@ function drawFlight(t,tTo){
 }
 
 const ZONES=[
-  {at:0,temp:'21°C · Arrival',t:'Bondi Limewash Entry',s:'Hall St sanctuary framed in travertine & olive trees'},
-  {at:0.16,temp:'22°C · Tonic Bar',t:'Matcha & Elixir Counter',s:'Ceremonial iced matcha & post-session electrolytes'},
+  {at:0,temp:'21°C · Arrival',t:'Bondi Limewash Entry',s:'Hall St sanctuary framed in travertine and olive trees'},
+  {at:0.16,temp:'22°C · Tonic Bar',t:'Matcha and Elixir Counter',s:'Ceremonial iced matcha and post-session electrolytes'},
   {at:0.36,temp:'23°C · Studio',t:'Sunlit Reformer Hall',s:'8 custom walnut reformers in natural morning light'},
   {at:0.56,temp:'68°C · Sauna',t:'Infrared Cedar Suite',s:'Full-spectrum heat for deep cellular recovery'},
-  {at:0.74,temp:'6°C · Plunge',t:'Basalt Cold Bathhouse',s:'Crystal-clear contrast immersion & breathwork'},
-  {at:0.90,temp:'24°C · Terrace',t:'Members’ Courtyard',s:'Linen daybeds & coastal breeze after your ritual'}
+  {at:0.74,temp:'6°C · Plunge',t:'Basalt Cold Bathhouse',s:'Crystal-clear contrast immersion and breathwork'},
+  {at:0.90,temp:'24°C · Terrace',t:'Members’ Courtyard',s:'Linen daybeds and coastal breeze after your ritual'}
 ];
 const walkWrap=document.getElementById('walk-wrap'),heroOv=document.getElementById('hero-ov');
 const tempPill=document.getElementById('tempPill'),dockTitle=document.getElementById('dockTitle'),dockSub=document.getElementById('dockSub');
@@ -448,7 +449,7 @@ document.getElementById('tourBtn').addEventListener('click',()=>{
     if(!touring)return;
     const x=Math.min(1,(now-t0)/dur);
     const e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-    window.scrollTo(0,startY+(endY-startY)*e);
+    window.scrollTo({top:startY+(endY-startY)*e,behavior:'instant'});
     if(x<1)requestAnimationFrame(step);else touring=false;
   };
   requestAnimationFrame(step);
@@ -464,9 +465,9 @@ addEventListener('scroll',hydrate,{once:true,passive:true});
 
 // Contrast Ritual Switcher
 const RITUALS={
-  reformer:{img:'assets/still-2.webp',k:'01 · Movement',t:'Dynamic Walnut Reformer',d:'Intimate 8-bed classes focused on slow eccentric control, posture alignment, and breath-led core endurance under sunlit coastal windows.',s1:'50 min',l1:'Class Duration',s2:'8 Beds',l2:'Max Capacity'},
-  sauna:{img:'assets/still-3.webp',k:'02 · Heat',t:'Full-Spectrum Infrared Sauna',d:'Deep-penetrating cedarwood heat at 68°C stimulates circulation, releases muscular tension, and elevates recovery without harsh steam.',s1:'68°C',l1:'Optimal Heat',s2:'30 min',l2:'Recommended Stay'},
-  plunge:{img:'assets/still-4.webp',k:'03 · Cold',t:'Basalt Cold Immersion',d:'Crisp 6°C mineral-filtered water triggers dopamine release, reduces inflammation, and trains calm nervous-system resilience.',s1:'6°C',l1:'Chilled Water',s2:'2–4 min',l2:'Guided Breath'}
+  reformer:{img:'assets/still-2.webp',k:'Movement',t:'Dynamic Walnut Reformer',d:'Intimate 8-bed classes focused on slow eccentric control, posture alignment, and breath-led core endurance under sunlit coastal windows.',s1:'50 min',l1:'Class Duration',s2:'8 Beds',l2:'Max Capacity'},
+  sauna:{img:'assets/still-3.webp',k:'Heat',t:'Full-Spectrum Infrared Sauna',d:'Deep-penetrating cedarwood heat at 68°C stimulates circulation, releases muscular tension, and elevates recovery without harsh steam.',s1:'68°C',l1:'Optimal Heat',s2:'30 min',l2:'Recommended Stay'},
+  plunge:{img:'assets/still-4.webp',k:'Cold',t:'Basalt Cold Immersion',d:'Crisp 6°C mineral-filtered water triggers dopamine release, reduces inflammation, and trains calm nervous-system resilience.',s1:'6°C',l1:'Chilled Water',s2:'2–4 min',l2:'Guided Breath'}
 };
 const ritualImg=document.getElementById('ritualImg'),ritKicker=document.getElementById('ritKicker'),ritTitle=document.getElementById('ritTitle'),ritDesc=document.getElementById('ritDesc'),ritStat1=document.getElementById('ritStat1'),ritLab1=document.getElementById('ritLab1'),ritStat2=document.getElementById('ritStat2'),ritLab2=document.getElementById('ritLab2');
 document.querySelectorAll('#ritualTabs .rtab').forEach(btn=>btn.addEventListener('click',()=>{

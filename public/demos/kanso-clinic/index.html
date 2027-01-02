@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kanso Aesthetics &amp; Dental — Paddington, Sydney</title>
+<title>Kanso Aesthetics and Dental — Paddington, Sydney</title>
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="assets/still-0.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F3EE;
@@ -18,11 +18,11 @@
   --sage:#6F7D69;
   --gold:#B99D73;
   --line:rgba(29,28,26,.12);
-  --serif:"Fraunces",Georgia,serif;
+  --serif:"Plus Jakarta Sans",system-ui,sans-serif;
   --sans:"Plus Jakarta Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden;background:var(--bg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -58,14 +58,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Hero Overlay */
 #hero-ov{position:absolute;left:96px;bottom:42px;z-index:8;max-width:560px;color:#fff;pointer-events:none;transition:opacity .25s}
-.hero-kicker{display:inline-block;background:rgba(246,243,238,.9);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-.hero-h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.2vw,72px);line-height:1.02;letter-spacing:-.02em;text-shadow:0 10px 34px rgba(0,0,0,.28)}
+.hero-kicker{display:inline-block;background:rgba(246,243,238,.92);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.02em;margin-bottom:14px}
+.hero-h1{font-family:var(--sans);font-weight:700;font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.025em;text-shadow:0 10px 34px rgba(0,0,0,.28)}
 .hero-h1 em{font-style:italic}
 .hero-sub{margin-top:12px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.9);max-width:440px;text-shadow:0 2px 14px rgba(0,0,0,.3)}
 
 /* Bottom-Right Room Dossier Pill */
 .room-card{position:absolute;right:28px;bottom:32px;z-index:10;width:min(360px,calc(100vw - 56px));background:rgba(246,243,238,.92);backdrop-filter:blur(14px);border:1px solid rgba(29,28,26,.1);border-radius:18px;padding:18px 20px;box-shadow:0 16px 40px rgba(29,28,26,.14);transition:opacity .3s,transform .3s}
-.room-card small{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
+.room-card small{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--sage);margin-bottom:4px}
 .room-card b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;margin-bottom:6px}
 .room-card p{font-size:13px;line-height:1.5;color:var(--muted)}
 .room-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* Clinical Hotspot Pins */
 .pin{position:absolute;z-index:7;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;transition:opacity .4s,transform .4s}
 .pin.show{opacity:1}
-.pin span{background:rgba(246,243,238,.92);backdrop-filter:blur(8px);border:1px solid rgba(29,28,26,.14);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.14em;white-space:nowrap;box-shadow:0 8px 20px rgba(29,28,26,.12)}
+.pin span{background:rgba(246,243,238,.92);backdrop-filter:blur(8px);border:1px solid rgba(29,28,26,.14);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap;box-shadow:0 8px 20px rgba(29,28,26,.12)}
 .pin i{width:1px;height:28px;background:rgba(255,255,255,.85)}
 .pin b{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--sage);box-shadow:0 0 12px rgba(255,255,255,.9)}
 
@@ -84,8 +84,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .content{position:relative;z-index:12;background:var(--bg)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 .sec{padding:96px 0;border-top:1px solid var(--line)}
-.kicker{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
-.h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.02em}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--sage);margin-bottom:10px}
+.h2{font-family:var(--sans);font-weight:700;font-size:clamp(32px,4.2vw,50px);line-height:1.08;letter-spacing:-.025em}
 .h2 em{font-style:italic}
 
 /* Treatment Selector */
@@ -161,30 +161,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
     <!-- Left Chapter Rail -->
     <nav class="rail" id="rail" aria-label="Clinic tour chapters">
-      <button type="button" class="on" data-p="0"><i></i><span>01 · Arrival</span></button>
-      <button type="button" data-p="0.20"><i></i><span>02 · Reception</span></button>
-      <button type="button" data-p="0.40"><i></i><span>03 · Corridor</span></button>
-      <button type="button" data-p="0.60"><i></i><span>04 · Suite</span></button>
-      <button type="button" data-p="0.80"><i></i><span>05 · 3D Lab</span></button>
-      <button type="button" data-p="0.96"><i></i><span>06 · Lounge</span></button>
+      <button type="button" class="on" data-p="0"><i></i><span>Arrival</span></button>
+      <button type="button" data-p="0.20"><i></i><span>Reception</span></button>
+      <button type="button" data-p="0.40"><i></i><span>Corridor</span></button>
+      <button type="button" data-p="0.60"><i></i><span>Suite</span></button>
+      <button type="button" data-p="0.80"><i></i><span>3D Lab</span></button>
+      <button type="button" data-p="0.96"><i></i><span>Lounge</span></button>
     </nav>
 
     <!-- Hero Title Overlay -->
     <div id="hero-ov">
-      <div class="hero-kicker">Cosmetic Dentistry &amp; Dermal Aesthetics</div>
-      <h1 class="hero-h1">Clinical precision,<br><em>quietly</em> delivered.</h1>
+      <div class="hero-kicker">Cosmetic Dentistry and Dermal Aesthetics · 4.9 ★ (340+ Reviews)</div>
+      <h1 class="hero-h1">Clinical precision,<br>quietly delivered.</h1>
       <p class="hero-sub">Step inside our Paddington sanctuary—designed to replace dental anxiety with warm travertine, natural light, and 3D digital care.</p>
     </div>
 
     <!-- Clinical Hotspot Pins -->
-    <div class="pin" data-k="1" data-in="0.16" data-out="0.28" style="left:52%;top:58%"><span>HONED TRAVERTINE CONCIERGE</span><i></i><b></b></div>
-    <div class="pin" data-k="3" data-in="0.54" data-out="0.68" style="left:48%;top:56%"><span>ANXIETY-FREE TREATMENT SUITE</span><i></i><b></b></div>
-    <div class="pin" data-k="4" data-in="0.74" data-out="0.86" style="left:52%;top:50%"><span>3D DIGITAL SMILE SCAN</span><i></i><b></b></div>
-    <div class="pin" data-k="5" data-in="0.90" data-out="0.99" style="left:44%;top:62%"><span>PRIVATE RECOVERY LOUNGE</span><i></i><b></b></div>
+    <div class="pin" data-k="1" data-in="0.16" data-out="0.28" style="left:52%;top:58%"><span>Honed Travertine Concierge</span><i></i><b></b></div>
+    <div class="pin" data-k="3" data-in="0.54" data-out="0.68" style="left:48%;top:56%"><span>Anxiety-Free Treatment Suite</span><i></i><b></b></div>
+    <div class="pin" data-k="4" data-in="0.74" data-out="0.86" style="left:52%;top:50%"><span>3D Digital Smile Scan</span><i></i><b></b></div>
+    <div class="pin" data-k="5" data-in="0.90" data-out="0.99" style="left:44%;top:62%"><span>Private Recovery Lounge</span><i></i><b></b></div>
 
     <!-- Room Dossier Card -->
     <aside class="room-card" id="roomCard">
-      <small id="rcZone">01 / 06 · Street Arrival</small>
+      <small id="rcZone">Street Arrival</small>
       <b id="rcTitle">Paddington Sanctuary</b>
       <p id="rcDesc">Honed limestone, fluted oak, and soft morning light on Oxford Street.</p>
       <div class="room-actions">
@@ -202,7 +202,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="treat-head">
         <div>
           <div class="kicker">Bespoke Care</div>
-          <h2 class="h2">Tailored dental &amp; <em>dermal</em> rituals.</h2>
+          <h2 class="h2">Tailored dental and dermal rituals.</h2>
         </div>
         <div class="tabs" id="treatTabs">
           <button type="button" class="tab on" data-t="dental">Cosmetic Dentistry</button>
@@ -222,21 +222,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <section class="sec" id="philosophy">
     <div class="wrap">
       <div class="kicker">The Kanso Standard</div>
-      <h2 class="h2">Calm architecture meets <em>digital</em> precision.</h2>
+      <h2 class="h2">Calm architecture meets digital precision.</h2>
       <div class="bento">
         <article class="bcard" data-rev>
-          <div class="num">01</div>
           <h3>Zero-Anxiety Arrival</h3>
           <p>No clinical glare or waiting-room rush. Private sound-insulated suites with heated ergonomic chairs and botanical tea service.</p>
         </article>
         <article class="bcard" data-rev style="transition-delay:.08s">
-          <div class="num">02</div>
           <h3>Same-Day 3D Smile Design</h3>
           <p>Preview your porcelain veneers or Invisalign outcome in 3D before any tooth is touched, crafted with Swiss ceramic precision.</p>
         </article>
         <article class="bcard" data-rev style="transition-delay:.16s">
-          <div class="num">03</div>
-          <h3>Integrated Skin &amp; Smile</h3>
+          <h3>Integrated Skin and Smile</h3>
           <p>Dentists and dermal clinicians collaborate under one roof for balanced, natural facial harmony without overdone results.</p>
         </article>
       </div>
@@ -247,21 +244,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="wrap">
       <div class="book-grid" data-rev>
         <div>
-          <div class="kicker">Private Consultation</div>
-          <h2 class="h2">Reserve your <em>unhurried</em> visit.</h2>
-          <p style="margin-top:14px;font-size:15px;line-height:1.65;color:var(--muted)">45-minute comprehensive smile &amp; skin assessment including 3D intraoral scan and transparent treatment plan. Health-fund rebates available on-site.</p>
+          <div class="kicker">Private Consultation · $0 Gap with Most Health Funds</div>
+          <h2 class="h2">Reserve your unhurried visit.</h2>
+          <p style="margin-top:14px;font-size:15px;line-height:1.65;color:var(--muted)">45-minute comprehensive smile and skin assessment including 3D intraoral scan and transparent treatment plan. Instant HICAPS health-fund rebates on-site.</p>
         </div>
         <form class="form" id="bookForm">
           <input type="text" required placeholder="Full Name">
           <input type="email" required placeholder="Email Address">
           <select>
-            <option>Cosmetic Dentistry &amp; Veneers</option>
-            <option>Invisalign &amp; 3D Smile Scan</option>
-            <option>Dermal Aesthetics &amp; Skin</option>
-            <option>Gentle Hygiene &amp; Check-Up</option>
+            <option>Cosmetic Dentistry and Veneers</option>
+            <option>Invisalign and 3D Smile Scan</option>
+            <option>Dermal Aesthetics and Skin</option>
+            <option>Gentle Hygiene and Check-Up</option>
           </select>
           <input type="text" placeholder="Preferred Day (e.g. Thursday Morning)">
-          <button type="submit">Request Consultation</button>
+          <button type="submit">Claim Your 45-Min Consultation</button>
           <div class="ok-msg" id="okMsg"></div>
         </form>
       </div>
@@ -269,8 +266,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </section>
 
   <footer class="wrap foot">
-    <span>KANSO AESTHETICS &amp; DENTAL · 214 OXFORD ST, PADDINGTON NSW</span>
-    <span>3D Healthcare Template · Brand Shop Showcase</span>
+    <span>KANSO AESTHETICS AND DENTAL · 214 OXFORD ST, PADDINGTON NSW</span>
+    <span>4.9 ★ Rated Sydney Clinic · Brand Shop Showcase</span>
   </footer>
 </main>
 
@@ -377,12 +374,12 @@ function drawFlight(t,tTo){
 }
 
 const ROOMS=[
-  {at:0,z:'01 / 06 · Street Arrival',t:'Paddington Sanctuary',d:'Honed limestone, fluted oak, and soft morning light on Oxford Street.'},
-  {at:0.16,z:'02 / 06 · Reception',t:'Travertine Concierge',d:'Warm stone check-in with hospital-grade HEPA air & herbal tea.'},
-  {at:0.36,z:'03 / 06 · Corridor',t:'Sunlit Plaster Walk',d:'Acoustic lime-plaster hallway leading to private treatment suites.'},
-  {at:0.54,z:'04 / 06 · Suite',t:'Private Clinical Suite',d:'Ergonomic cream leather chair overlooking a tranquil bamboo courtyard.'},
-  {at:0.74,z:'05 / 06 · 3D Lab',t:'Digital Smile Studio',d:'Live 3D intraoral scanning and custom Swiss ceramic veneers.'},
-  {at:0.90,z:'06 / 06 · Recovery',t:'Botanical Lounge',d:'Unhurried post-treatment relaxation in golden afternoon light.'}
+  {at:0,z:'Street Arrival',t:'Paddington Sanctuary',d:'Honed limestone, fluted oak, and soft morning light on Oxford Street.'},
+  {at:0.16,z:'Reception',t:'Travertine Concierge',d:'Warm stone check-in with hospital-grade HEPA air and herbal tea.'},
+  {at:0.36,z:'Corridor',t:'Sunlit Plaster Walk',d:'Acoustic lime-plaster hallway leading to private treatment suites.'},
+  {at:0.54,z:'Treatment Suite',t:'Private Clinical Suite',d:'Ergonomic cream leather chair overlooking a tranquil bamboo courtyard.'},
+  {at:0.74,z:'3D Diagnostics Lab',t:'Digital Smile Studio',d:'Live 3D intraoral scanning and custom Swiss ceramic veneers.'},
+  {at:0.90,z:'Recovery',t:'Botanical Lounge',d:'Unhurried post-treatment relaxation in golden afternoon light.'}
 ];
 const walkWrap=document.getElementById('walk-wrap'),heroOv=document.getElementById('hero-ov');
 const rcZone=document.getElementById('rcZone'),rcTitle=document.getElementById('rcTitle'),rcDesc=document.getElementById('rcDesc'),rcPct=document.getElementById('rcPct');
@@ -445,7 +442,7 @@ document.getElementById('tourBtn').addEventListener('click',()=>{
     if(!touring)return;
     const x=Math.min(1,(now-t0)/dur);
     const e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-    window.scrollTo(0,startY+(endY-startY)*e);
+    window.scrollTo({top:startY+(endY-startY)*e,behavior:'instant'});
     if(x<1)requestAnimationFrame(step);else touring=false;
   };
   requestAnimationFrame(step);

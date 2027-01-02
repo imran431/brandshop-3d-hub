@@ -8,7 +8,7 @@
 <link rel="preload" as="image" href="../aurelia/assets/still-0.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --stone:#F5F5F2;
@@ -18,10 +18,10 @@
   --line:rgba(20,20,19,.12);
   --accent:#D94F2B;
   --sans:"Plus Jakarta Sans",system-ui,sans-serif;
-  --serif:"Cormorant Garamond",Georgia,serif;
+  --serif:"Plus Jakarta Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--stone);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html{background:var(--stone);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden;background:var(--stone)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -71,9 +71,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .editorial{position:relative;z-index:10;background:var(--stone);color:var(--ink)}
 .container{max-width:1320px;margin:0 auto;padding:0 36px}
 .sec{padding:110px 0;border-top:1px solid var(--line)}
-.kicker{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.display-mix{font-size:clamp(34px,4.8vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1.06}
-.display-mix em{font-family:var(--serif);font-style:italic;font-weight:400}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
+.display-mix{font-size:clamp(34px,4.8vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.06}
+.display-mix em{font-style:normal;color:var(--accent)}
 
 /* House Tab Showcase */
 .showcase{padding:104px 0 96px;position:relative;overflow:hidden}
@@ -345,25 +345,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div class="acc-item on">
           <img src="../aurelia/assets/still-2.webp" alt="Travertine Lobby" loading="lazy">
           <div class="acc-scrim"></div>
-          <div class="acc-vert">01 · Lobby</div>
+          <div class="acc-vert">Lobby</div>
           <div class="acc-body"><small>0.0 m – 6.0 m</small><h3>Travertine Lobby</h3><p>Double-height sculpted timber ceiling, linear hearth, and floor-to-ceiling coastal pines.</p></div>
         </div>
         <div class="acc-item">
           <img src="../aurelia/assets/master-suite.webp" alt="Master Suite" loading="lazy">
           <div class="acc-scrim"></div>
-          <div class="acc-vert">02 · Master Suite</div>
+          <div class="acc-vert">Master Suite</div>
           <div class="acc-body"><small>6.0 m – 12.0 m</small><h3>Ocean Master Suite</h3><p>Private northeast wing framed in warm oak with sliding glass to the sea breeze.</p></div>
         </div>
         <div class="acc-item">
           <img src="../aurelia/assets/dining-restaurant.webp" alt="Dining Room" loading="lazy">
           <div class="acc-scrim"></div>
-          <div class="acc-vert">03 · Dining</div>
-          <div class="acc-body"><small>12.0 m – 18.0 m</small><h3>Chef’s Kitchen &amp; Dining</h3><p>Monolithic stone island and twelve-seat timber table overlooking the dusk horizon.</p></div>
+          <div class="acc-vert">Dining</div>
+          <div class="acc-body"><small>12.0 m – 18.0 m</small><h3>Chef’s Kitchen and Dining</h3><p>Monolithic stone island and twelve-seat timber table overlooking the dusk horizon.</p></div>
         </div>
         <div class="acc-item">
           <img src="../aurelia/assets/spa-bathhouse.webp" alt="Thermal Bathhouse" loading="lazy">
           <div class="acc-scrim"></div>
-          <div class="acc-vert">04 · Bathhouse</div>
+          <div class="acc-vert">Bathhouse</div>
           <div class="acc-body"><small>18.0 m – 24.0 m</small><h3>Thermal Bathhouse</h3><p>Cedar sauna, heated stone plunge, and cantilevered infinity edge above the tide.</p></div>
         </div>
       </div>
@@ -394,10 +394,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <rect x="595" y="68" width="170" height="78" fill="none" stroke="rgba(20,20,19,.24)" stroke-width="1"/>
           <rect x="865" y="52" width="180" height="112" fill="none" stroke="rgba(20,20,19,.24)" stroke-width="1"/>
           <!-- Labels -->
-          <text x="60" y="22" font-size="11" fill="#6E6E68" font-family="Plus Jakarta Sans" font-weight="600">01 · CANOPY</text>
-          <text x="280" y="22" font-size="11" fill="#6E6E68" font-family="Plus Jakarta Sans" font-weight="600">02 · LOBBY</text>
-          <text x="560" y="22" font-size="11" fill="#6E6E68" font-family="Plus Jakarta Sans" font-weight="600">03 · LIVING HALL</text>
-          <text x="840" y="22" font-size="11" fill="#6E6E68" font-family="Plus Jakarta Sans" font-weight="600">04 · OCEAN TERRACE</text>
+          <text x="60" y="22" font-size="11" fill="#6E6E68" font-family="Plus Jakarta Sans" font-weight="600">CANOPY</text>
+          <text x="280" y="22" font-size="11" fill="#6E6E68" font-family="Plus Jakarta Sans" font-weight="600">LOBBY</text>
+          <text x="560" y="22" font-size="11" fill="#6E6E68" font-family="Plus Jakarta Sans" font-weight="600">LIVING HALL</text>
+          <text x="840" y="22" font-size="11" fill="#6E6E68" font-family="Plus Jakarta Sans" font-weight="600">OCEAN TERRACE</text>
           <!-- Base axis line -->
           <line x1="60" y1="108" x2="1060" y2="108" stroke="rgba(20,20,19,.18)" stroke-width="2"/>
           <!-- Animated red trace line & dot -->
@@ -641,10 +641,10 @@ function renderWalk(p){
   const metres=p*24;
   walkFill.style.width=(p*100).toFixed(1)+'%';
   walkDist.textContent=metres.toFixed(1)+' m';
-  if(metres<6){walkZone.textContent='Section 01';walkRoom.textContent='Entrance Canopy';}
-  else if(metres<12){walkZone.textContent='Section 02';walkRoom.textContent='Travertine Lobby';}
-  else if(metres<18){walkZone.textContent='Section 03';walkRoom.textContent='Ocean Living Hall';}
-  else{walkZone.textContent='Section 04';walkRoom.textContent='Sunset Terrace';}
+  if(metres<6){walkZone.textContent='Arrival';walkRoom.textContent='Entrance Canopy';}
+  else if(metres<12){walkZone.textContent='Lobby';walkRoom.textContent='Travertine Lobby';}
+  else if(metres<18){walkZone.textContent='Living';walkRoom.textContent='Ocean Living Hall';}
+  else{walkZone.textContent='Terrace';walkRoom.textContent='Sunset Terrace';}
 }
 function loop(){
   cur+=(target-cur)*(RM?1:0.09);
@@ -668,7 +668,7 @@ document.getElementById('playWalkBtn').addEventListener('click',()=>{
     if(!autoWalking)return;
     const x=Math.min(1,(now-t0)/dur);
     const e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-    window.scrollTo(0,startY+(endY-startY)*e);
+    window.scrollTo({top:startY+(endY-startY)*e,behavior:'instant'});
     if(x<1)requestAnimationFrame(step);else autoWalking=false;
   };
   requestAnimationFrame(step);

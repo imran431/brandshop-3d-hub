@@ -60,7 +60,7 @@ export default function App() {
               <span className="font-bold text-lg tracking-tight text-[#101010] block">
                 Brand Shop
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7E7E7E]">
+              <span className="text-xs font-medium tracking-normal text-[#7E7E7E]">
                 3D Web Showcase
               </span>
             </div>
@@ -106,10 +106,10 @@ export default function App() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FDC808] text-[#101010] text-xs font-bold uppercase tracking-[0.14em]"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FDC808] text-[#101010] text-xs font-bold tracking-[0.02em]"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Interactive 3D &amp; Scroll-Driven Websites
+            Interactive 3D and Scroll-Driven Websites
           </motion.div>
 
           <motion.h1
@@ -206,7 +206,7 @@ export default function App() {
       {/* Filterable Template Portfolio Section */}
       <section id="templates" className="py-16 md:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto">
         <div className="text-center space-y-3 mb-10">
-          <p className="uppercase tracking-[2px] text-[13px] font-semibold text-[#555]">
+          <p className="tracking-[0.04em] text-sm font-semibold text-[#555]">
             Interactive Portfolio
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#101010]">
@@ -269,7 +269,7 @@ export default function App() {
                 >
                   {/* Top Row: Category Pill + Status/Num */}
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="inline-block bg-[#FDC808] text-[#101010] text-[11px] font-bold tracking-[1.4px] uppercase px-3.5 py-1.5 rounded-full">
+                    <span className="inline-block bg-[#FDC808] text-[#101010] text-xs font-bold tracking-[0.02em] px-3.5 py-1.5 rounded-full">
                       {item.category}
                     </span>
                     <div className="flex items-center gap-2">
@@ -544,7 +544,7 @@ export default function App() {
                     className="w-full px-4 py-3 rounded-lg border border-[#D2D2D2] text-sm outline-none focus:border-[#101010]"
                   />
                   <select className="w-full px-4 py-3 rounded-lg border border-[#D2D2D2] text-sm outline-none focus:border-[#101010]">
-                    <option>Real Estate &amp; Luxury Hotel Walkthrough</option>
+                    <option>Real Estate and Luxury Hotel Walkthrough</option>
                     <option>5-Star Restaurant Walkthrough</option>
                     <option>Beverage / Product 3D Launch</option>
                     <option>Bar, Healthcare, or Custom Industry</option>

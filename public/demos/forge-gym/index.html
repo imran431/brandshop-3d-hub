@@ -22,7 +22,7 @@
   --sans:"Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden;background:var(--bg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -49,20 +49,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Hero */
 #hero-ov{position:absolute;left:36px;top:110px;z-index:8;max-width:660px;pointer-events:none;transition:opacity .25s}
-.hero-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;margin-bottom:12px}
+.hero-kicker{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--amber);margin-bottom:12px}
 .hero-h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,6.2vw,84px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
 .hero-sub{margin-top:14px;font-size:15px;line-height:1.55;color:rgba(236,238,242,.82);max-width:440px}
 
 /* Hotspot Pins */
 .pin{position:absolute;z-index:7;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;transition:opacity .4s}
 .pin.show{opacity:1}
-.pin span{background:rgba(13,14,16,.86);backdrop-filter:blur(8px);border:1px solid rgba(229,138,60,.5);color:#fff;padding:6px 12px;border-radius:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;white-space:nowrap}
+.pin span{background:rgba(13,14,16,.86);backdrop-filter:blur(8px);border:1px solid rgba(229,138,60,.5);color:#fff;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .pin i{width:1px;height:26px;background:rgba(229,138,60,.8)}
 .pin b{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
 
 /* Bottom Telemetry Bar */
 .hud{position:absolute;left:32px;right:32px;bottom:28px;z-index:10;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
-.hud-left small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--amber);margin-bottom:4px}
+.hud-left small{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--amber);margin-bottom:4px}
 .hud-left b{display:block;font-family:var(--display);font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1}
 .hud-right{display:flex;align-items:center;gap:10px}
 .zbtns{display:flex;gap:6px;background:rgba(13,14,16,.84);backdrop-filter:blur(10px);border:1px solid var(--line);padding:6px;border-radius:10px}
@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .content{position:relative;z-index:12;background:var(--bg);border-top:1px solid var(--line)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 .sec{padding:92px 0;border-top:1px solid var(--line)}
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:10px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--amber);margin-bottom:10px}
 .h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.2vw,54px);line-height:1.02;letter-spacing:-.02em}
 
 /* Specs Bar */
@@ -139,30 +139,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="shade"></div>
 
     <div id="hero-ov">
-      <div class="hero-kicker">Capped 400 Members · Performance &amp; Recovery</div>
+      <div class="hero-kicker">Capped 400 Members · Performance and Recovery · 4.9 ★ Melbourne</div>
       <h1 class="hero-h1">BUILT FOR<br>STRENGTH.<br>ENGINEERED<br>TO LAST.</h1>
       <p class="hero-sub">Scroll to step inside Melbourne’s architectural performance club—Olympic lifting platforms, a 40 m sprint track, boxing lab, and recovery lounge.</p>
     </div>
 
-    <div class="pin" data-k="1" data-in="0.16" data-out="0.28" style="left:50%;top:60%"><span>PROTEIN ESPRESSO BAR</span><i></i><b></b></div>
-    <div class="pin" data-k="2" data-in="0.36" data-out="0.48" style="left:48%;top:56%"><span>14 ELEIKO POWER RACKS</span><i></i><b></b></div>
-    <div class="pin" data-k="3" data-in="0.56" data-out="0.68" style="left:52%;top:58%"><span>40 M LED SPRINT TRACK</span><i></i><b></b></div>
-    <div class="pin" data-k="4" data-in="0.74" data-out="0.86" style="left:50%;top:50%"><span>HEAVY BAG COMBAT LAB</span><i></i><b></b></div>
-    <div class="pin" data-k="5" data-in="0.90" data-out="0.99" style="left:48%;top:62%"><span>COMPRESSION RECOVERY LOUNGE</span><i></i><b></b></div>
+    <div class="pin" data-k="1" data-in="0.16" data-out="0.28" style="left:50%;top:60%"><span>Protein Espresso Bar</span><i></i><b></b></div>
+    <div class="pin" data-k="2" data-in="0.36" data-out="0.48" style="left:48%;top:56%"><span>14 Eleiko Power Racks</span><i></i><b></b></div>
+    <div class="pin" data-k="3" data-in="0.56" data-out="0.68" style="left:52%;top:58%"><span>40 m LED Sprint Track</span><i></i><b></b></div>
+    <div class="pin" data-k="4" data-in="0.74" data-out="0.86" style="left:50%;top:50%"><span>Heavy Bag Combat Lab</span><i></i><b></b></div>
+    <div class="pin" data-k="5" data-in="0.90" data-out="0.99" style="left:48%;top:62%"><span>Compression Recovery Lounge</span><i></i><b></b></div>
 
     <div class="hud">
       <div class="hud-left">
-        <small id="hudZone">ZONE 01 / 06</small>
+        <small id="hudZone">Performance Club</small>
         <b id="hudTitle">CONCRETE ARRIVAL</b>
       </div>
       <div class="hud-right">
         <div class="zbtns" id="zBtns">
-          <button type="button" class="zbtn on" data-p="0">01</button>
-          <button type="button" class="zbtn" data-p="0.20">02</button>
-          <button type="button" class="zbtn" data-p="0.40">03</button>
-          <button type="button" class="zbtn" data-p="0.60">04</button>
-          <button type="button" class="zbtn" data-p="0.80">05</button>
-          <button type="button" class="zbtn" data-p="0.96">06</button>
+          <button type="button" class="zbtn on" data-p="0">Entry</button>
+          <button type="button" class="zbtn" data-p="0.20">Bar</button>
+          <button type="button" class="zbtn" data-p="0.40">Strength</button>
+          <button type="button" class="zbtn" data-p="0.60">Turf</button>
+          <button type="button" class="zbtn" data-p="0.80">Combat</button>
+          <button type="button" class="zbtn" data-p="0.96">Recovery</button>
         </div>
         <button type="button" class="tour-btn" id="tourBtn">Launch 3D Tour</button>
       </div>
@@ -194,8 +194,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="z-grid">
         <div class="z-img"><img id="zImg" src="assets/still-2.webp" alt="FORGE Training Zone" loading="lazy"></div>
         <div class="z-body">
-          <div class="kicker" id="zKicker">Zone 01 · Strength</div>
-          <h3 class="h2" style="font-size:32px" id="zTitle">Olympic &amp; Powerlifting Hall</h3>
+          <div class="kicker" id="zKicker">Strength</div>
+          <h3 class="h2" style="font-size:32px" id="zTitle">Olympic and Powerlifting Hall</h3>
           <p style="margin-top:12px;font-size:15px;line-height:1.6;color:var(--muted)" id="zDesc">Custom walnut platforms and matte-black steel racks built for unobstructed progressive overload with zero waiting.</p>
           <ul class="z-list" id="zList">
             <li>• 14 Eleiko Competition Racks</li>
@@ -209,36 +209,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <section class="sec" id="join">
     <div class="wrap">
-      <div class="kicker">Limited Intake</div>
-      <h2 class="h2">Membership &amp; Private Assessment</h2>
+      <div class="kicker">Limited Intake · 18 Spots Remaining</div>
+      <h2 class="h2">Membership and Private Assessment</h2>
       <div class="m-grid">
         <article class="mcard">
-          <div class="kicker">Tier 01</div>
+          <div class="kicker">Membership</div>
           <h3 style="font-size:24px">Open Performance</h3>
           <div class="price">$85 <span style="font-size:14px;color:var(--muted)">/ wk</span></div>
           <ul>
-            <li>• Unlimited 24/7 Strength, Turf &amp; Combat floor access</li>
-            <li>• Quarterly 3D body composition &amp; strength testing</li>
-            <li>• Recovery lounge &amp; compression boots included</li>
+            <li>• Unlimited 24/7 Strength, Turf and Combat floor access</li>
+            <li>• Quarterly 3D body composition and strength testing</li>
+            <li>• Recovery lounge and compression boots included</li>
           </ul>
         </article>
         <article class="mcard feat">
-          <div class="kicker">Tier 02 · Coaching</div>
+          <div class="kicker">1-on-1 Coaching</div>
           <h3 style="font-size:24px">Black Label + Coach</h3>
           <div class="price">$165 <span style="font-size:14px;color:var(--muted)">/ wk</span></div>
           <ul>
             <li>• Everything in Open Performance</li>
-            <li>• Weekly 1-on-1 strength &amp; conditioning programming</li>
-            <li>• Dedicated private locker &amp; laundry service</li>
+            <li>• Weekly 1-on-1 strength and conditioning programming</li>
+            <li>• Dedicated private locker and laundry service</li>
           </ul>
         </article>
       </div>
 
       <div class="apply-box">
         <div>
-          <div class="kicker">Book Private Tour</div>
+          <div class="kicker">Free 45-Min Movement Screen</div>
           <h3 class="h2" style="font-size:32px">Step onto the floor.</h3>
-          <p style="margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)">New members begin with a 45-minute facility walkthrough and movement screen with our head performance coach.</p>
+          <p style="margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)">New members begin with a complimentary 45-minute facility walkthrough and movement screen with our head performance coach—zero obligation.</p>
         </div>
         <form class="apply-form" id="applyForm">
           <input type="text" required placeholder="Full Name">
@@ -247,7 +247,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
             <option>Open Performance ($85/wk)</option>
             <option>Black Label + Coach ($165/wk)</option>
           </select>
-          <button type="submit">Request Private Tour</button>
+          <button type="submit">Claim Free Movement Screen and Tour</button>
           <div class="ok" id="applyOk"></div>
         </form>
       </div>
@@ -363,12 +363,12 @@ function drawFlight(t,tTo){
 }
 
 const HUD=[
-  {at:0,z:'ZONE 01 / 06',t:'CONCRETE ARRIVAL'},
-  {at:0.16,z:'ZONE 02 / 06',t:'ESPRESSO & CHECK-IN'},
-  {at:0.36,z:'ZONE 03 / 06',t:'OLYMPIC LIFTING HALL'},
-  {at:0.56,z:'ZONE 04 / 06',t:'40 M SPRINT TRACK'},
-  {at:0.74,z:'ZONE 05 / 06',t:'COMBAT & HIIT LAB'},
-  {at:0.90,z:'ZONE 06 / 06',t:'RECOVERY LOUNGE'}
+  {at:0,z:'Melbourne CBD',t:'CONCRETE ARRIVAL'},
+  {at:0.16,z:'Member Lounge',t:'ESPRESSO AND CHECK-IN'},
+  {at:0.36,z:'Main Floor',t:'OLYMPIC LIFTING HALL'},
+  {at:0.56,z:'Conditioning',t:'40 M SPRINT TRACK'},
+  {at:0.74,z:'Combat Studio',t:'COMBAT AND HIIT LAB'},
+  {at:0.90,z:'Post-Session',t:'RECOVERY LOUNGE'}
 ];
 const walkWrap=document.getElementById('walk-wrap'),heroOv=document.getElementById('hero-ov');
 const hudZone=document.getElementById('hudZone'),hudTitle=document.getElementById('hudTitle');
@@ -422,7 +422,7 @@ document.getElementById('tourBtn').addEventListener('click',()=>{
     if(!touring)return;
     const x=Math.min(1,(now-t0)/dur);
     const e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-    window.scrollTo(0,startY+(endY-startY)*e);
+    window.scrollTo({top:startY+(endY-startY)*e,behavior:'instant'});
     if(x<1)requestAnimationFrame(step);else touring=false;
   };
   requestAnimationFrame(step);
@@ -438,10 +438,10 @@ addEventListener('scroll',hydrate,{once:true,passive:true});
 
 // Zone Explorer
 const ZONES={
-  strength:{img:'assets/still-2.webp',k:'Zone 01 · Strength',t:'Olympic & Powerlifting Hall',d:'Custom walnut platforms and matte-black steel racks built for unobstructed progressive overload with zero waiting.',items:['• 14 Eleiko Competition Racks','• Calibrated Steel Plates (0.5 kg – 25 kg)','• Velocity-Based Bar Trackers']},
-  turf:{img:'assets/still-3.webp',k:'Zone 02 · Conditioning',t:'40 m Indoor Sprint & Sled Lane',d:'Shock-absorbing charcoal athletic turf engineered for sled drives, agility sprints, and metabolic power intervals.',items:['• 40 m Dual-Lane Timing Gates','• Weighted Prowler Sleds','• Competition Kettlebells up to 48 kg']},
-  combat:{img:'assets/still-4.webp',k:'Zone 03 · Combat',t:'Boxing & HIIT Conditioning Lab',d:'Acoustic dark-oak studio outfitted with custom leather heavy bags, heart-rate projection, and coach-led intervals.',items:['• 18 Custom Leather Heavy Bags','• Overhead Amber Spotlighting','• Small-Group Sparring & Bag Work']},
-  recovery:{img:'assets/still-5.webp',k:'Zone 04 · Recovery',t:'Athletes’ Compression & Stretch',d:'Dimly lit recovery bay designed to down-regulate your nervous system immediately after high-output sessions.',items:['• Normatec Pneumatic Compression Boots','• Guided Mobility & Breathwork Area','• Electrolyte & Protein Espresso Bar']}
+  strength:{img:'assets/still-2.webp',k:'Strength',t:'Olympic and Powerlifting Hall',d:'Custom walnut platforms and matte-black steel racks built for unobstructed progressive overload with zero waiting.',items:['• 14 Eleiko Competition Racks','• Calibrated Steel Plates (0.5 kg – 25 kg)','• Velocity-Based Bar Trackers']},
+  turf:{img:'assets/still-3.webp',k:'Conditioning',t:'40 m Indoor Sprint and Sled Lane',d:'Shock-absorbing charcoal athletic turf engineered for sled drives, agility sprints, and metabolic power intervals.',items:['• 40 m Dual-Lane Timing Gates','• Weighted Prowler Sleds','• Competition Kettlebells up to 48 kg']},
+  combat:{img:'assets/still-4.webp',k:'Combat',t:'Boxing and HIIT Conditioning Lab',d:'Acoustic dark-oak studio outfitted with custom leather heavy bags, heart-rate projection, and coach-led intervals.',items:['• 18 Custom Leather Heavy Bags','• Overhead Amber Spotlighting','• Small-Group Sparring and Bag Work']},
+  recovery:{img:'assets/still-5.webp',k:'Recovery',t:'Athletes’ Compression and Stretch',d:'Dimly lit recovery bay designed to down-regulate your nervous system immediately after high-output sessions.',items:['• Normatec Pneumatic Compression Boots','• Guided Mobility and Breathwork Area','• Electrolyte and Protein Espresso Bar']}
 };
 const zImg=document.getElementById('zImg'),zKicker=document.getElementById('zKicker'),zTitle=document.getElementById('zTitle'),zDesc=document.getElementById('zDesc'),zList=document.getElementById('zList');
 document.querySelectorAll('#zTabs .ztab').forEach(btn=>btn.addEventListener('click',()=>{
